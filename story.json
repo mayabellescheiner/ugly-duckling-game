@@ -2,7 +2,8 @@
   "title": "The Ugly Duckling",
   "narrator": "Sarah",
   "music": "sounds/music.mp3",
-  "musicVolume": 0.3,
+  "musicVolume": 0.6,
+  "musicUnderVoice": 0.35,
   "style": "flat two-dimensional frame from a classic 1940s hand-drawn animated feature film. The background is a flat, stylized storybook painting: simple graphic shapes, big flat areas of colour with soft painted edges, a stylized tree trunk drawn as simple curving shapes with a few flat shadow shapes and a few ink lines instead of realistic bark texture, simple rounded grass and leaf shapes, distant trees as flat pale misty silhouettes layered one behind the other like paper cutouts, no photographic texture, no fine detail, no 3D depth. Characters and objects are flat cel-painted shapes with clean thin dark ink outlines and one flat shadow tone. Colour palette: soft mossy greens, warm brown tree, misty green light, pale blue egg, red-and-white mushrooms. No text, no black bars or borders, the picture fills the whole frame",
   "spriteStyle": "Flat two-dimensional character drawing in the style of a classic 1940s hand-drawn animated feature film: flat cel-painted shapes, clean thin dark ink outlines, one flat shadow tone, soft colours. Only the character or object itself on the plain flat background colour, absolutely no scenery, no trees, no grass, no ground, no mushrooms, no frame, no border, no text",
   "beats": [

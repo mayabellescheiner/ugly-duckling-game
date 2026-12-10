@@ -66,7 +66,7 @@ const voice = new Audio();
 // while someone speaks, so every line is easy to hear. It starts with the Play button (browsers
 // only play sound after a tap).
 const music = story.music ? Object.assign(new Audio(story.music), { loop: true, volume: 0 }) : null;
-const LOUD = story.musicVolume ?? 0.3, SOFT = LOUD * 0.4;
+const LOUD = story.musicVolume ?? 0.3, SOFT = LOUD * (story.musicUnderVoice ?? 0.35); // much softer under a voice
 let musicTo = LOUD, musicFade = null;
 function musicLevel(to) {
   if (!music) return;
@@ -3480,6 +3480,7 @@ start.addEventListener("click", () => { start.hidden = title.hidden = true; full
 again.addEventListener("click", () => {
   again.hidden = title.hidden = true;
   fullScreen();
+  if (music) { music.currentTime = 0; startMusic(); } // a new game: the music starts over too
   setTitle(story.title);
   helped.clear();
   // the opening (egg to sky) plays only once: "Play again" starts at the map ("opening": its id).
