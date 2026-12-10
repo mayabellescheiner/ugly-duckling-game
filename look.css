@@ -1,0 +1,730 @@
+/* tastemaker: game screen (full-bleed story scene) | mood playful | generate_palette.py --mood playful --mode dark --seed 11 (triadic) | contrast: every pairing below is from the legal list in .tastemaker/style-lock.md | type Fredoka + Nunito */
+/* Be the Hero's look. Change the colours, fonts and card shape here. */
+:root {
+  --text: #f6effb;      /* words on dark */
+  --bg: #141116;        /* card frames, words on gold */
+  --surface: #1f1c22;   /* the caption bubble, card bodies */
+  --primary: #a253ce;   /* plum: card edges */
+  --accent: #d68c09;    /* marigold: start button, the picked card */
+  --card-radius: 22px;
+  --heading: "Fredoka", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1f5a2e; } /* green */
+
+/* The scene fills the screen. The picture drifts slowly so it feels alive. */
+.scene {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--body);
+  color: var(--text);
+}
+
+/* The world is the picture plus the spots on it; game.js sizes it to cover the screen. */
+.world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100dvh;
+  translate: -50% -50%;
+  animation: drift 18s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+.backdrop {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The last picture, fading out over the new one ("fade": true in story.json). */
+.fading { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1s ease-in-out; }
+.fading.out { opacity: 0; }
+
+/* A speech bubble, drawn by game.js from one colour (see "the rules" there). Its tail tip sits on the spot
+   given in story.json, so the bubble floats above the duck instead of covering it. */
+.bubble {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  translate: -13% -91%;
+  container-type: inline-size;
+  pointer-events: none;
+  animation: pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: 13% 91%;
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bubble-img) center / contain no-repeat;
+}
+.bubble.flip { translate: -87% -91%; transform-origin: 87% 91%; }
+.bubble.flip::before { scale: -1 1; }
+.bubble.flip span { left: 20%; right: 24%; }
+/* The words always sit right in the middle of the round part of the bubble (its middle is at
+   52% across and 44% down; mirrored, at 48% across). */
+.bubble span {
+  position: absolute;
+  left: 24%;
+  right: 20%;
+  top: 24%;
+  height: 40%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 400 var(--bubble-font, 13.5cqi)/1.05 "Patrick Hand", "Comic Sans MS", system-ui, sans-serif; /* like refs/general/picture-2 */
+  color: var(--bubble-text, #4a2c0f);
+}
+@keyframes pop {
+  from { scale: 0.3; opacity: 0; }
+}
+
+/* Ducki flying away ("fly" in story.json). game.js moves him frame by frame. */
+.flyer.mirror { scale: -1 1; rotate: 6deg; }  /* flying to the left */
+.flyer.lands { rotate: 0deg; }
+/* The swan with the stretchy neck ("neck"), and the dive down the pit ("dive"). */
+.neck { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; touch-action: none; }
+.dive { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; touch-action: none; cursor: grab; }
+.traffic { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; touch-action: none; cursor: grab; }
+/* The bouncing arrow over the pit: "put the head here". */
+.arrow {
+  position: absolute; z-index: 3; width: 7%; aspect-ratio: 3 / 4; translate: -50% -50%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 80%27%3E%3Cpath d=%27M18 4h24v38h14L30 76 4 42h14z%27 fill=%27%23fbe49a%27 stroke=%27%234a2c0f%27 stroke-width=%275%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: point 0.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@keyframes point { 50% { translate: -50% -30%; } }
+.flyer img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flyer { position: absolute; z-index: 2; aspect-ratio: 1; translate: -50% -50%; rotate: -6deg; pointer-events: none; }
+
+/* The sky above the forest ("pan" in story.json): it sits just above the picture, overlapping its
+   top a little and fading in there, and the camera moves up to it. */
+.sky {
+  position: absolute;
+  left: 0;
+  top: -80%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  pointer-events: none;
+}
+
+/* The round animal buttons on the map ("map" in story.json). */
+.spot.place {
+  overflow: hidden;
+  border: 0.45vw solid #4a2c0f;
+  background: #fbe49a;
+  box-shadow: 0 0.5vw 0 rgba(74, 44, 15, 0.35);
+  animation: breathe 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  transition: opacity 300ms, scale 300ms;
+}
+.spot.place:nth-child(2) { animation-delay: -0.6s; }
+.spot.place:nth-child(3) { animation-delay: -1.2s; }
+.spot.place:nth-child(4) { animation-delay: -1.8s; }
+.spot.place img { width: 100%; height: 100%; object-fit: cover; scale: 1.32; pointer-events: none; }
+.spot.place.chosen { animation: happy 450ms cubic-bezier(0.34, 1.56, 0.64, 1); scale: 1.15; }
+.spot.place.dim { opacity: 0.45; }
+/* The animal alone on the map, no circle: a soft cream outline around its shape and a soft shadow. */
+.spot.place.cutout { overflow: visible; border: 0; background: none; box-shadow: none; border-radius: 0; }
+.spot.place.cutout img {
+  scale: 1;
+  object-fit: contain;
+  filter: drop-shadow(0.25vw 0 0 #fff8e7) drop-shadow(-0.25vw 0 0 #fff8e7) drop-shadow(0 0.25vw 0 #fff8e7) drop-shadow(0 -0.25vw 0 #fff8e7)
+    drop-shadow(0.12vw 0 0 #6b4a2b) drop-shadow(-0.12vw 0 0 #6b4a2b) drop-shadow(0 0.12vw 0 #6b4a2b) drop-shadow(0 -0.12vw 0 #6b4a2b)
+    drop-shadow(0 0.5vw 0.4vw rgba(40, 30, 20, 0.35));
+}
+
+.spots { position: absolute; inset: 0; z-index: 1; }
+
+/* A spot on the picture: something to tap, or a place to drop a card. */
+.spot {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  padding: 0;
+  border: 4px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.spot img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.spot:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+
+/* "Tap here": a soft ring that breathes. */
+.spot.ring { border: 6px solid var(--accent); box-shadow: 0 0 0 3px var(--bg); animation: breathe 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+
+/* A drop target: a dashed ring. */
+.spot.goal { border: 5px dashed var(--bg); background: rgba(246, 239, 251, 0.45); box-shadow: 0 0 0 3px var(--text); }
+.spot.friend.given { border-style: solid; border-color: var(--accent); background: var(--surface); }
+
+/* After two misses the right spot glows. */
+.spot.glow { border: 6px solid var(--accent); box-shadow: 0 0 0 3px var(--bg); animation: breathe 1s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+
+.spot.nope { animation: nope 300ms ease-out; }
+.spot.happy { animation: happy 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* A soft shade at the top and bottom, so words and cards read on any picture. */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(20, 17, 22, 0.45), transparent 22%),
+    linear-gradient(transparent 58%, rgba(20, 17, 22, 0.6));
+  pointer-events: none;
+}
+
+.back {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.back svg { width: 26px; height: 26px; }
+.back:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* The narrator's speech bubble. Its little tail points down into the scene. */
+.caption {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  width: min(720px, calc(100% - 144px));
+  margin: 0;
+  padding: 14px 28px 16px;
+  border-radius: 28px;
+  background: var(--surface);
+  font: 600 clamp(20px, 2.5vw, 30px) / 1.3 var(--heading);
+  text-align: center;
+}
+
+.caption::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  translate: -50% 0;
+  border: 12px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--surface);
+}
+
+.caption:empty { display: none; }
+
+/* The title, on the first screen only. */
+/* The title, after the old film title (refs/general/compose.webp): gold, elegant, swirly. */
+.title {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "small small" "serif script";
+  align-items: end;
+  column-gap: 0.12em;
+  font-size: clamp(48px, 8.5vw, 124px);
+  line-height: 0.9;
+  white-space: nowrap;
+  pointer-events: none;
+  filter: drop-shadow(0 0.03em 0 #6b4410) drop-shadow(0 0.06em 0.08em rgba(40, 24, 6, 0.55));
+}
+.title span {
+  background: linear-gradient(175deg, #fff4c2 0%, #f6cf5a 32%, #d99a1e 58%, #f3c94e 78%, #a8690d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.012em #7a4d0e;
+  padding: 0 0.08em;
+}
+.title .t-small { grid-area: small; justify-self: start; margin-left: 0.4em; font: 400 0.42em/1 "Cormorant Garamond", serif; font-style: italic; }
+.title .t-serif { grid-area: serif; font: 800 1.05em/1 "Playfair Display", "Cormorant Garamond", serif; letter-spacing: -0.01em; }
+.title .t-script { grid-area: script; font: 400 1.5em/1 "Great Vibes", "Parisienne", cursive; margin-bottom: -0.08em; -webkit-text-stroke: 0.02em #7a4d0e; padding-right: 0.25em; }
+/* "The End" (only one word after "The"): one centred script line. */
+.title:not(:has(.t-serif)) { grid-template-areas: "small" "script"; grid-template-columns: auto; }
+/* Little magic twinkles around the title. */
+.title .twinkle {
+  position: absolute;
+  width: 0.14em;
+  aspect-ratio: 1;
+  background: #fff7d6;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: twinkle 2.2s ease-in-out infinite;
+  opacity: 0;
+}
+.title .twinkle:nth-of-type(1) { left: 4%; top: 30%; }
+.title .twinkle:nth-of-type(2) { left: 48%; top: 8%; animation-delay: 0.5s; width: 0.1em; }
+.title .twinkle:nth-of-type(3) { right: 3%; top: 38%; animation-delay: 1s; }
+.title .twinkle:nth-of-type(4) { left: 30%; bottom: -6%; animation-delay: 1.5s; width: 0.09em; }
+.title .twinkle:nth-of-type(5) { right: 24%; top: 2%; animation-delay: 1.9s; width: 0.11em; }
+@keyframes twinkle { 50% { opacity: 1; scale: 1.3; rotate: 45deg; } }
+
+.title[hidden] { display: none; }
+
+/* The choice cards are dealt onto the scene, each at a little angle, like real cards. */
+.cards {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  --tilt: 0deg;
+  width: clamp(150px, 19vw, 220px);
+  padding: 8px 8px 12px;
+  /* the bubble rule: a soft colour, with an outline that is a darker shade of the same colour */
+  border: 4px solid #5b84a3;
+  border-radius: 26px 30px 24px 32px / 30px 24px 32px 26px; /* a little wobbly, hand-made */
+  background: #dcecf5;
+  color: #2c4a62;
+  font: 400 clamp(22px, 2.4vw, 30px)/1.05 "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+  cursor: pointer;
+  transform: rotate(var(--tilt));
+  box-shadow: 0 14px 30px rgba(20, 17, 22, 0.5);
+  /* 420ms on purpose: the deal is the moment the child gets to choose, so it may take a beat. */
+  animation: deal 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  transition: transform 180ms ease-out;
+}
+
+.card:nth-child(1) { --tilt: -4deg; }
+.card:nth-child(2) { --tilt: 1.5deg; animation-delay: 90ms; }
+.card:nth-child(3) { --tilt: 4deg; animation-delay: 180ms; }
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: calc(var(--card-radius) - 10px);
+  margin-bottom: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: rotate(0deg) translateY(-10px); }
+}
+
+.card:focus-visible { outline: 4px solid #2c4a62; outline-offset: 4px; }
+
+/* While a finger drags a card or a treat, it follows the finger and sits on top. */
+.card, .treat { touch-action: none; }
+.dragging { z-index: 5; transition: none !important; transform: none !important; }
+
+/* The treat the child drags to each friend. */
+.treat {
+  width: clamp(96px, 11vw, 140px);
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: grab;
+  box-shadow: 0 14px 30px rgba(20, 17, 22, 0.5);
+}
+
+.treat img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; pointer-events: none; }
+.card.picked { border-color: var(--accent); transform: rotate(0deg) translateY(-14px) scale(1.04); }
+
+/* "draw": a sheet of paper over the scene, crayons and a tick under it. */
+.drawpad {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 70px;
+  background: rgba(20, 17, 22, 0.35);
+}
+.drawpad canvas {
+  width: min(60vmin, 520px);
+  aspect-ratio: 1;
+  border: 6px solid var(--primary);
+  border-radius: var(--card-radius);
+  box-shadow: 0 14px 30px rgba(20, 17, 22, 0.5);
+  touch-action: none;
+  cursor: crosshair;
+  rotate: -1.5deg;
+}
+.drawpad .tools { display: flex; align-items: center; gap: 28px; }
+.drawpad .crayons { display: flex; gap: 12px; }
+.crayon {
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.crayon.on { border-color: var(--text); transform: scale(1.18); }
+.drawpad .done {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #8f5d06;
+}
+.drawpad .done svg { width: 40px; height: 40px; }
+.crayon:focus-visible, .drawpad .done:focus-visible { outline: 4px solid var(--text); outline-offset: 4px; }
+
+.start {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 44px 18px 36px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 700 30px var(--heading);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #8f5d06, 0 16px 30px rgba(20, 17, 22, 0.5);
+  transition: transform 120ms ease-out;
+}
+
+.start svg { width: 30px; height: 30px; }
+.start:active { transform: translateY(4px); }
+.start:focus-visible { outline: 4px solid var(--text); outline-offset: 4px; }
+.start[hidden] { display: none; }
+
+@keyframes drift {
+  from { transform: scale(1.04) translate(0, 0); }
+  to { transform: scale(1.12) translate(-2%, -1%); }
+}
+
+@keyframes deal {
+  from { opacity: 0; transform: translateY(60px) rotate(calc(var(--tilt) * 3)); }
+}
+
+@keyframes breathe {
+  50% { scale: 1.12; }
+}
+
+@keyframes nope {
+  25% { rotate: -8deg; }
+  75% { rotate: 8deg; }
+}
+
+/* The picture jolts a little on every crack of the egg. */
+.backdrop.shake { animation: shake 260ms ease-out; }
+@keyframes shake {
+  20% { translate: -6px 0; }
+  45% { translate: 5px 2px; }
+  70% { translate: -3px -1px; }
+}
+
+@keyframes happy {
+  50% { scale: 1.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world, .card, .spot, .backdrop, .bubble, .arrow, .twinkle { animation: none !important; }
+  .card, .start { transition: none; }
+}
+
+/* On the map: an animal the swan has helped gets a green check mark. It keeps its colours and
+   can still be tapped, to play that game again. */
+.spot.place.done::after {
+  content: ""; position: absolute; right: 2%; bottom: 4%; width: 38%; aspect-ratio: 1; border-radius: 50%;
+  background: #5fae5a url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M10 21l7 7 13-15%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%276%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center / 70% no-repeat;
+  border: 0.3vw solid #2f6b2c; box-shadow: 0 0.3vw 0 rgba(30, 60, 30, 0.35);
+}
+/* The round "go on" button, bottom right, once two animals are helped. */
+.go-on {
+  position: absolute; right: 4%; bottom: 7%; width: 9%; aspect-ratio: 1; border-radius: 50%; z-index: 3; cursor: pointer;
+  background: #f6c945 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M14 9l13 11-13 11z%27 fill=%27%234a2c0f%27 stroke=%27%234a2c0f%27 stroke-width=%273%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 58% center / 55% no-repeat;
+  border: 0.4vw solid #7a4f0c; box-shadow: 0 0.5vw 0 rgba(74, 44, 15, 0.35);
+  animation: breathe 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.go-on.chosen { animation: happy 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@media (prefers-reduced-motion: reduce) { .go-on { animation: none; } }
+
+/* ---- The choice scenes (penguin and rooster) ---- */
+.actor { position: absolute; z-index: 2; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+.actor.grain { z-index: 3; }
+.spot.hit { border: 0; }
+.rope { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; touch-action: none; pointer-events: none; cursor: grab; }
+.rope.live { pointer-events: auto; }
+.drag-layer { position: absolute; inset: 0; z-index: 4; touch-action: none; cursor: grab; }
+.confetti { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+.arrow.up { rotate: 180deg; }
+/* The question over the three squares, in the bubble font, on a soft icy-blue ribbon. */
+.ask {
+  position: absolute; top: 4%; left: 50%; translate: -50% 0; z-index: 3; margin: 0;
+  padding: 0.4em 1.1em 0.5em; max-width: 80%;
+  border: 4px solid #5b84a3; border-radius: 30px 26px 32px 24px / 24px 32px 26px 30px;
+  background: #dcecf5; color: #2c4a62; text-align: center;
+  font: 400 clamp(24px, 3vw, 40px)/1.1 "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+  box-shadow: 0 10px 24px rgba(20, 17, 22, 0.35);
+  animation: pop-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cards .card { animation: pop-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.cards .card:nth-child(2) { animation-delay: 90ms; }
+.cards .card:nth-child(3) { animation-delay: 180ms; }
+.cards.leaving { opacity: 0; transition: opacity 380ms ease; }
+@keyframes pop-in { from { opacity: 0; scale: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .ask, .cards .card { animation: none; } }
+/* The see-through "drag me" circle on the swan. */
+.drag-me {
+  position: absolute; z-index: 3; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, 0.22); border: 0.3vw solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 0.25vw rgba(61, 35, 16, 0.35);
+  animation: breathe 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .drag-me { animation: none; } }
+.frame-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The yellow "back to the map" arrow, top right, in every animal's game. */
+.to-map {
+  position: absolute; top: 3%; right: 2.5%; z-index: 8; width: clamp(56px, 6vw, 84px); aspect-ratio: 1;
+  border: 0; border-radius: 50%; cursor: pointer; padding: 0;
+  background: #f8d55b url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cpath d=%27M36 12L16 30l20 18V38h10V22H36z%27 fill=%27%23fbe49a%27 stroke=%27%233d2310%27 stroke-width=%274%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center / 70% no-repeat;
+  box-shadow: 0 0 0 3px rgba(61, 35, 16, 0.6), 0 6px 14px rgba(20, 17, 22, 0.4);
+  transition: scale 150ms;
+}
+.to-map:hover { scale: 1.08; }
+.to-map:active { scale: 0.92; }
+/* The chick's tree: the tall tree sliding down, and the whole tree from afar (the magnifying glass). */
+.tall { position: absolute; top: 0; left: 0; width: 100%; z-index: 4; pointer-events: none; }
+.tall > img:first-child { display: block; width: 100%; height: auto; }
+.tall .on-tree { position: absolute; aspect-ratio: 1; translate: -50% -50%; }
+.tall-view { position: absolute; inset: 0; z-index: 7; overflow: hidden; background: #b9cdb8; cursor: zoom-in; }
+.tall-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.tall-view .close { object-fit: cover; }
+.glass-ring {
+  position: absolute; left: 50%; top: 50%; width: 22vh; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  border: 1.2vh solid #6b4a2b; box-shadow: inset 0 0 0 0.6vh #f8d55b, 0 0 0 0.4vh rgba(61, 35, 16, 0.4);
+  animation: breathe 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.actor.paper { border-radius: 6%; box-shadow: 0 0.4vw 0 rgba(61, 35, 16, 0.4); background: #fffdf8; }
+@media (prefers-reduced-motion: reduce) { .glass-ring { animation: none; } }
+/* The swan on the map, once every animal is helped: it glows softly. */
+.spot.place.finale { z-index: 3; animation: breathe 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.spot.place.finale img { filter: drop-shadow(0 0 1.2vw #fff6c8) drop-shadow(0 0 0.4vw #f8d55b) drop-shadow(0.25vw 0 0 #fff8e7) drop-shadow(-0.25vw 0 0 #fff8e7); }
+/* More land to the left of the lake: it sits right next to the picture and blends softly into it. */
+.extend {
+  position: absolute; top: 0; left: -94%; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 6%); mask-image: linear-gradient(to left, transparent 0, #000 6%);
+}
+/* The map icon on the opening screen: skip the story and go straight to the map. */
+.skip-map {
+  position: absolute; top: 3%; right: 2.5%; z-index: 8; width: clamp(64px, 7vw, 96px); aspect-ratio: 1;
+  border: 0; border-radius: 50%; cursor: pointer; padding: 0;
+  background: #f8d55b url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cpath d=%27M10 16l13-5 14 5 13-5v33l-13 5-14-5-13 5z%27 fill=%27%23fff3d1%27 stroke=%27%233d2310%27 stroke-width=%273.5%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M23 11v33M37 16v33%27 stroke=%27%233d2310%27 stroke-width=%273%27/%3E%3Cpath d=%27M15 30q6-6 11 0t11-2 9 2%27 fill=%27none%27 stroke=%27%237fb069%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-dasharray=%270.5 5%27/%3E%3C/svg%3E") center / 72% no-repeat;
+  box-shadow: 0 0 0 3px rgba(61, 35, 16, 0.6), 0 6px 14px rgba(20, 17, 22, 0.4);
+  animation: breathe 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.skip-map:active { scale: 0.92; }
+@media (prefers-reduced-motion: reduce) { .skip-map { animation: none; } }
+/* The flight home: the endless sky under the swan, the flocks, and the steering arrows. */
+.sky-scroll { position: absolute; left: 0; top: 0; width: 100%; height: 300%; z-index: 1; pointer-events: none; display: flex; flex-direction: column; }
+.sky-scroll img { width: 100%; height: 33.334%; object-fit: cover; display: block; }
+.actor.flock { z-index: 2; }
+.actor.flock.toward { rotate: 180deg; } /* turned round: flying down toward the swan */
+.steer { position: absolute; right: 3%; bottom: 5%; z-index: 8; display: flex; gap: 14px; }
+.steer button {
+  width: clamp(64px, 8vw, 104px); aspect-ratio: 1; border: 0; border-radius: 50%; cursor: pointer; touch-action: none;
+  background: #f8d55b url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cpath d=%27M36 12L16 30l20 18V38h10V22H36z%27 fill=%27%23fbe49a%27 stroke=%27%233d2310%27 stroke-width=%274%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center / 70% no-repeat;
+  box-shadow: 0 0 0 3px rgba(61, 35, 16, 0.6), 0 6px 14px rgba(20, 17, 22, 0.4);
+}
+.steer .right { scale: -1 1; }
+.steer button:active { filter: brightness(0.9); }
+.path-line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.path-line path { fill: none; stroke: #fff8e7; stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 0.1 2.2; vector-effect: non-scaling-stroke; stroke-width: 7px; opacity: 0.9; }
+
+/* The yellow home button, top left, all through the game: back to the very start. */
+.back.home {
+  top: 3%; left: 2.5%; z-index: 8; width: clamp(56px, 6vw, 84px); height: auto; aspect-ratio: 1;
+  background: #f8d55b url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cpath d=%27M30 11L9 30h7v19h10V38h8v11h10V30h7z%27 fill=%27%23fbe49a%27 stroke=%27%233d2310%27 stroke-width=%274%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center / 70% no-repeat;
+  box-shadow: 0 0 0 3px rgba(61, 35, 16, 0.6), 0 6px 14px rgba(20, 17, 22, 0.4);
+  transition: scale 150ms;
+}
+.back.home:hover { scale: 1.08; }
+.back.home:active { scale: 0.92; }
+
+/* A tap spot with no ring to see (the egg): still tappable. */
+.spot.bare, .spot.bare::before, .spot.bare::after { border: 0 !important; background: none !important; box-shadow: none !important; animation: none !important; }
+
+/* The words above the egg: "Tap the egg!" */
+.tap-label {
+  position: absolute; translate: -50% -50%; margin: 0; pointer-events: none; white-space: nowrap;
+  font: 400 clamp(26px, 4.2cqi, 60px) / 1 "Patrick Hand", cursive; color: #f8d55b;
+  text-shadow: 0 0 3px #3d2310, 0 2px 0 #3d2310, 0 3px 10px rgba(20, 17, 22, 0.6);
+  animation: breathe 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .tap-label { animation: none; } }
+
+/* The instruction (and the card question) at the top: a flat yellow oval, our brown handwriting. */
+.ask {
+  top: 3.5%; padding: 0.4em 1.1em 0.45em; max-width: 72%;
+  border: 3px solid rgba(61, 35, 16, 0.55); border-radius: 18px;
+  background: #f8d55b; color: #3d2310;
+  font: 400 clamp(22px, 2.6vw, 38px)/1.1 "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+  box-shadow: 0 6px 14px rgba(20, 17, 22, 0.3);
+  pointer-events: none; z-index: 7;
+}
+
+/* The Play button: right above the egg. */
+.start { bottom: auto; top: 46%; left: 50%; right: auto; margin: 0; translate: -50% -50%; padding: 18px 40px; }
+.back[hidden] { display: none; }
+/* The first picture (the egg) stays still behind the buttons. */
+.scene.still .world { animation: none; }
+
+/* The swans' island on the map, locked: the swan half see-through, a padlock on it, no glow. */
+.spot.place.finale.locked { animation: none; }
+.spot.place.finale.locked img { opacity: 0.55; filter: drop-shadow(0.2vw 0 0 #3d2310) drop-shadow(-0.2vw 0 0 #3d2310) drop-shadow(0 0.2vw 0 #3d2310) drop-shadow(0 -0.2vw 0 #3d2310); }
+.spot.place.finale.locked::after {
+  content: ""; position: absolute; left: 50%; top: 55%; width: 42%; aspect-ratio: 1; translate: -50% -50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cpath d=%27M19 27v-7a11 11 0 0 1 22 0v7%27 fill=%27none%27 stroke=%27%233d2310%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3Crect x=%2712%27 y=%2726%27 width=%2736%27 height=%2728%27 rx=%276%27 fill=%27%23f8d55b%27 stroke=%27%233d2310%27 stroke-width=%274%27/%3E%3Ccircle cx=%2730%27 cy=%2738%27 r=%274%27 fill=%27%233d2310%27/%3E%3Cpath d=%27M30 40v6%27 stroke=%27%233d2310%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* The game's instructions (and the card questions) on an open ribbon scroll, hand-drawn, in our
+   yellow and brown: the ends keep their shape, the middle stretches with the words. */
+.ask {
+  background: none; border-radius: 0; box-shadow: none;
+  border-style: solid; border-width: 0 2.6em;
+  border-image: url("pictures/ui/scroll.svg") 0 60 fill / 0 2.6em stretch;
+  padding: 0.28em 0.9em 0.72em; max-width: 86%;
+  filter: drop-shadow(0 5px 6px rgba(20, 17, 22, 0.35));
+}
+.tap-label {
+  border-style: solid; border-width: 0 1.6em;
+  border-image: url("pictures/ui/scroll.svg") 0 60 fill / 0 1.6em stretch;
+  padding: 0.2em 0.25em 0.55em; font-size: clamp(22px, 3cqi, 44px);
+  color: #3d2310; text-shadow: none;
+  filter: drop-shadow(0 4px 5px rgba(20, 17, 22, 0.35));
+}
+/* The picture that softly comes in over the old one (from the sky to the next scene). */
+.crossfade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; pointer-events: none; }
+
+/* The instruction scroll: always in the middle at the top, near the top edge, roomy. */
+.ask {
+  top: 1.2%; left: 50%; right: auto; translate: -50% 0; margin: 0;
+  max-width: 68%; width: max-content;
+  font-size: clamp(24px, 2.7vw, 42px); line-height: 1.15;
+  border-width: 0 3.4em; border-image-width: 0 3.4em;
+  padding: 0.5em 1.4em 1.05em;
+}
+
+/* The swan on the map has the same thin outline as the other animals; open, a soft glow. */
+.spot.place.finale img, .spot.place.finale.locked img {
+  filter: drop-shadow(0.25vw 0 0 #fff8e7) drop-shadow(-0.25vw 0 0 #fff8e7) drop-shadow(0 0.25vw 0 #fff8e7) drop-shadow(0 -0.25vw 0 #fff8e7)
+    drop-shadow(0.12vw 0 0 #6b4a2b) drop-shadow(-0.12vw 0 0 #6b4a2b) drop-shadow(0 0.12vw 0 #6b4a2b) drop-shadow(0 -0.12vw 0 #6b4a2b)
+    drop-shadow(0 0.5vw 0.4vw rgba(40, 30, 20, 0.35));
+}
+.spot.place.finale:not(.locked) img { filter: drop-shadow(0.25vw 0 0 #fff8e7) drop-shadow(-0.25vw 0 0 #fff8e7) drop-shadow(0 0.25vw 0 #fff8e7) drop-shadow(0 -0.25vw 0 #fff8e7)
+    drop-shadow(0.12vw 0 0 #6b4a2b) drop-shadow(-0.12vw 0 0 #6b4a2b) drop-shadow(0 0.12vw 0 #6b4a2b) drop-shadow(0 -0.12vw 0 #6b4a2b)
+    drop-shadow(0 0 1vw #fff6c8); }
+/* The locked swans' island: half see-through, the sea shows through it. */
+.veil {
+  position: absolute; translate: -50% -50%; pointer-events: none; border-radius: 50%;
+  background: rgba(101, 156, 183, 0.55);
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+}
+
+/* The Play button: the same ribbon scroll as the instructions, in the middle above the egg. */
+.start {
+  background: none; border-radius: 0; box-shadow: none; color: #3d2310;
+  border-style: solid; border-width: 0 2.4em;
+  border-image: url("pictures/ui/scroll.svg") 0 60 fill / 0 2.4em stretch;
+  padding: 0.35em 1.3em 0.95em; gap: 0.35em;
+  font: 400 clamp(34px, 3.8vw, 58px) / 1 "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+  filter: drop-shadow(0 6px 8px rgba(20, 17, 22, 0.4));
+  top: 47%;
+}
+.start svg { width: 0.8em; height: 0.8em; }
+.start:active { transform: none; scale: 0.96; }
+
+/* The whole title in the same flowing gold script as "Duckling" ("The" a little smaller). */
+.title .t-serif { font: 400 1.5em/1 "Great Vibes", "Parisienne", cursive; letter-spacing: 0; margin-bottom: -0.08em; -webkit-text-stroke: 0.02em #7a4d0e; padding-right: 0.15em; }
+.title .t-small { font: 400 0.75em/1 "Great Vibes", "Parisienne", cursive; font-style: normal; -webkit-text-stroke: 0.02em #7a4d0e; }
+
+/* "rise": the camera going up past the trees, in layers. */
+.rise { position: absolute; inset: 0; top: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.rise img { position: absolute; left: 0; width: 100%; height: 100%; object-fit: cover; will-change: translate; }
+.rise .r-open { top: 0; }
+.rise .r-far { top: 0; -webkit-mask-image: linear-gradient(transparent 0, #000 30%); mask-image: linear-gradient(transparent 0, #000 30%); }
+.rise .r-forest { top: 0; -webkit-mask-image: linear-gradient(transparent 0, #000 22%); mask-image: linear-gradient(transparent 0, #000 22%); }
+.rise .r-near { top: 0; height: 120%; left: -5%; width: 110%; object-fit: fill; }
+.rise .r-mist { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, rgba(235, 245, 240, 0.9), rgba(235, 245, 240, 0.3) 70%); opacity: 0; }
+.rise .r-bird { position: absolute; top: 0; height: auto; aspect-ratio: 1; translate: -50% -50%; rotate: -8deg; object-fit: contain; z-index: 3; }
+.scene.sea { background: #8baaa0; } /* the same soft sea as the map picture */
+.scene.sea .backdrop { -webkit-mask-image: radial-gradient(ellipse 72% 72%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 72% 72%, #000 72%, transparent 100%); }
+.scene.sea .world { animation: none;
+  /* the map picture fades softly into the sea at its edges, so no frame shows */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect; }
+
+/* The pigeon's street: cars seen from behind, standing on their wheels (the bottom of the car is its place). */
+.actor.car-back { translate: -50% -76%; pointer-events: none; }
+
+/* The big crosswalk seen from above: thick white stripes across the road. */
+.zebra { position: absolute; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #f4f1e8 0 7%, transparent 7% 14%); background-position: 3.5% 0; opacity: 0.95; }
+.actor.car-top { z-index: 3; pointer-events: none; }
+
+/* The tall background the camera rises along (forest floor at the bottom, sky on top). */
+.rise-strip { position: absolute; left: 0; top: 0; width: 100%; will-change: translate; }
+.rise-strip img { position: absolute; left: 0; width: 100%; object-fit: cover; }
+.rise-strip .rs-open { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); z-index: 1; }
+.rise-strip .rs-floor { -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
+/* one crosswalk only: the drawn one covers the small painted one (road grey between the stripes) */
+.zebra { background: repeating-linear-gradient(90deg, #f4f1e8 0 7%, #9ca093 7% 14%); background-position: 3.5% 0; opacity: 1; }
+
+/* The crossing game: the swan with its wings spread over one lane, and the count of stopped cars. */
+.actor.swan-block { z-index: 4; pointer-events: none; }
+.actor.swan-block.happy { animation: hop 300ms ease-out; }
+@keyframes hop { 50% { scale: 1.12; } }
+.tally { position: absolute; left: 3%; bottom: 4%; z-index: 7; margin: 0; padding: 0.2em 0.7em; border-radius: 14px;
+  background: #f8d55b; color: #3d2310; border: 3px solid rgba(61, 35, 16, 0.55);
+  font: 400 clamp(22px, 2.6vw, 38px)/1.1 "Patrick Hand", "Comic Sans MS", system-ui, sans-serif; }
+
+/* "praise": the well-done scroll at the end of a friend's game, big, in the middle of the screen */
+.ask.praise {
+  top: 50%; translate: -50% -50%; width: 74%; max-width: 74%; box-sizing: border-box;
+  font-size: clamp(28px, 3.6vw, 54px); line-height: 1.12;
+  text-align: center; text-wrap: balance;
+  /* the yellow band is the top 9%-76% of the scroll: this padding puts the text in its middle,
+     with room above and below; the wider ends give room at the sides */
+  border-width: 0 1.9em; border-image-width: 0 1.9em;
+  padding: 0.75em 1.6em 1.4em;
+  z-index: 8; pointer-events: none;
+}
+.praise-veil { position: absolute; inset: 0; z-index: 7; background: rgba(40, 26, 14, 0.38); pointer-events: none; animation: veil-in 300ms ease-out; }
+@keyframes veil-in { from { opacity: 0; } }

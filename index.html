@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Be the Hero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital@1&family=Great+Vibes&family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="look.css">
+</head>
+<body>
+  <main class="scene">
+    <!-- The picture and everything placed on it (tap spots, drop targets) move together. -->
+    <div class="world">
+      <img class="backdrop" alt="">
+      <div class="spots"></div>
+    </div>
+    <a class="back home" href="./" aria-label="Home: back to the start"></a>
+    <h1 class="title"></h1>
+    <p class="caption" aria-live="polite"></p>
+    <div class="cards"></div>
+    <button class="start" type="button">
+      Play
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82a16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"/></svg>
+    </button>
+    <button class="start again" type="button" hidden>
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228 128a100 100 0 0 1-98.66 100H128a99.4 99.4 0 0 1-68.62-27.29a12 12 0 0 1 16.48-17.45a76 76 0 1 0-1.57-109c-.13.13-.25.25-.39.37L54.89 92H72a12 12 0 0 1 0 24H24a12 12 0 0 1-12-12V56a12 12 0 0 1 24 0v20.72l21.48-19.66A100 100 0 0 1 228 128"/></svg>
+      Play again
+    </button>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

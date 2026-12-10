@@ -1,0 +1,1937 @@
+{
+  "title": "The Ugly Duckling",
+  "narrator": "Sarah",
+  "music": "sounds/music.mp3",
+  "musicVolume": 0.3,
+  "style": "flat two-dimensional frame from a classic 1940s hand-drawn animated feature film. The background is a flat, stylized storybook painting: simple graphic shapes, big flat areas of colour with soft painted edges, a stylized tree trunk drawn as simple curving shapes with a few flat shadow shapes and a few ink lines instead of realistic bark texture, simple rounded grass and leaf shapes, distant trees as flat pale misty silhouettes layered one behind the other like paper cutouts, no photographic texture, no fine detail, no 3D depth. Characters and objects are flat cel-painted shapes with clean thin dark ink outlines and one flat shadow tone. Colour palette: soft mossy greens, warm brown tree, misty green light, pale blue egg, red-and-white mushrooms. No text, no black bars or borders, the picture fills the whole frame",
+  "spriteStyle": "Flat two-dimensional character drawing in the style of a classic 1940s hand-drawn animated feature film: flat cel-painted shapes, clean thin dark ink outlines, one flat shadow tone, soft colours. Only the character or object itself on the plain flat background colour, absolutely no scenery, no trees, no grass, no ground, no mushrooms, no frame, no border, no text",
+  "beats": [
+    {
+      "id": "egg",
+      "step": "Exposition",
+      "kind": "taps",
+      "say": "Tap the egg!",
+      "hint": "Tap the egg!",
+      "picture": "pictures/1-egg.jpg",
+      "draw": "A single big pale blue egg standing upright (tall oval, pointed end up) in the exact centre of the picture on the soft mossy forest floor, in front of the roots of a big old tree that stands right behind it in the middle, little red-and-white mushrooms nearby, soft misty green forest light. No nest, no straw. Only the egg, no animals",
+      "refs": [
+        "general/8",
+        "general/7"
+      ],
+      "spot": {
+        "x": 49.5,
+        "y": 75,
+        "size": 16,
+        "bare": true
+      },
+      "stages": [
+        {
+          "picture": "pictures/egg-tap-1.jpg",
+          "draw": "Exactly the same picture as the reference: same misty foggy forest, tree, ground and egg in the same place and size, same soft brushy painted style. No animals. The only change: one tiny short thin crack appears at the very top of the egg, only a small zigzag. Everything else stays exactly as in the reference, including every crack already there.",
+          "refs": [
+            "pictures/1-egg"
+          ]
+        },
+        {
+          "picture": "pictures/egg-tap-2.jpg",
+          "draw": "Exactly the same picture as the reference: same misty foggy forest, tree, ground and egg in the same place and size, same soft brushy painted style. No animals. The only change: the crack at the top grows just a little longer, one small zigzag going a little way down. Still a small crack. Everything else stays exactly as in the reference, including every crack already there.",
+          "refs": [
+            "pictures/egg-tap-1"
+          ]
+        },
+        {
+          "picture": "pictures/egg-tap-3.jpg",
+          "draw": "Exactly the same picture as the reference: same misty foggy forest, tree, ground and egg in the same place and size, same soft brushy painted style. No animals. The only change: a few small thin cracks appear around the BOTTOM edge of the egg, just above the ground, as if something inside is pushing down. Nothing comes out yet, no feet. Everything else stays exactly as in the reference, including every crack already there.",
+          "refs": [
+            "pictures/egg-tap-2"
+          ]
+        },
+        {
+          "picture": "pictures/egg-tap-4.jpg",
+          "draw": "Exactly the same picture as the reference: same misty foggy forest, tree, ground and egg in the same place and size, same soft brushy painted style. No animals. The only change: the cracked bottom of the egg breaks open a little and two little orange webbed duckling feet poke out from right under the egg, standing on the ground, so the egg stands on its own little feet. One tiny bit of shell lies by the feet. Everything else stays exactly as in the reference, including every crack already there.",
+          "refs": [
+            "pictures/egg-tap-3"
+          ]
+        },
+        {
+          "picture": "pictures/egg-tap-5.jpg",
+          "draw": "Exactly the same picture as the reference: same misty foggy forest, tree, ground and egg in the same place and size, same soft brushy painted style. No animals. KEEP EVERY CRACK FROM THE REFERENCE EXACTLY AS IT IS: the broken, jagged open bottom edge of the shell with its cracks and the little gaps around the two orange webbed feet must stay broken open, never closed or healed. The only change: the zigzag crack at the top of the egg grows a little longer down the front toward the middle, with one small new branch, and one more small piece of shell falls on the ground. The egg looks MORE broken than in the reference, never less. Everything else stays exactly as in the reference.",
+          "refs": [
+            "pictures/egg-tap-4"
+          ]
+        },
+        {
+          "picture": "pictures/egg-tap-6.jpg",
+          "draw": "Exactly the same picture as the reference: same misty foggy forest, tree, ground and egg in the same place and size, same soft brushy painted style. No other animals. KEEP EVERY CRACK FROM THE REFERENCE EXACTLY AS IT IS: the broken, jagged open bottom edge of the shell around the two orange feet stays broken open, never closed or healed, and the cracks on the front stay. The egg looks MORE broken than in the reference, never less. The only change: the top of the shell lifts up a little like a hat along the crack, and the top of the head of Ducki the grey duckling (from the second reference picture) peeks out of the gap: his fluffy grey head tuft, big round eyes and the tip of his beak. The rest of him stays hidden. The feet stay under the egg. Everything else stays exactly as in the reference, including every crack already there.",
+          "refs": [
+            "pictures/egg-tap-5",
+            "characters/ducki"
+          ]
+        },
+        {
+          "picture": "pictures/egg-tap-7.jpg",
+          "draw": "Exactly the same misty foggy forest, tree and ground as the reference picture in the same place, same soft brushy painted style. The egg has broken open: only FIVE or six pale blue shell pieces lie on the ground near Ducki, two bigger curved halves and a few small pieces, no more. Ducki, the small light grey baby duckling from the second reference picture (same face, big eyes, dark grey beak, orange feet), stands on his own two feet where the egg was, looking up and smiling. Only Ducki, no other animals",
+          "refs": [
+            "pictures/egg-tap-6",
+            "characters/ducki"
+          ]
+        }
+      ],
+      "wait": 1000
+    },
+    {
+      "id": "laugh",
+      "step": "Conflict",
+      "say": "",
+      "fade": true,
+      "wait": 300,
+      "picture": "pictures/2-laugh.jpg",
+      "draw": "Exactly the same picture as the first reference, pixel for pixel: same forest, same tree, the same THREE yellow ducklings in exactly the same places and sizes, same camera, same flat style and colours. Two changes only: 1) the grey duckling, in the same place and size, is not sad yet: he stands up straight, head up, looking at the yellow ducklings with a curious, hopeful face, like the grey duckling in the second reference picture. 2) The three yellow ducklings look judgmental, snooty and mean in a cartoon way: half-closed narrowed eyes, smug sneering smirks, beaks turned up, one pointing a wing at him. Exactly three yellow ducklings",
+      "refs": [
+        "pictures/3-sad",
+        "characters/ducki"
+      ],
+      "kind": "bubbles",
+      "voice": "Jessica",
+      "bubbles": [
+        {
+          "text": "Yuck, why is his neck so long?",
+          "x": 63,
+          "y": 59,
+          "flip": true
+        },
+        {
+          "text": "Why are your wings so big and ugly?",
+          "x": 83,
+          "y": 58,
+          "flip": true
+        },
+        {
+          "text": "Why are you so tall?",
+          "x": 73,
+          "y": 59
+        }
+      ],
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "11%",
+        "size": "11.2cqi"
+      },
+      "auto": true,
+      "first": 100,
+      "gap": 50,
+      "sadAfter": "pictures/2-laugh-sad.jpg",
+      "quack": 200,
+      "next": "sky",
+      "still": true
+    },
+    {
+      "id": "fly",
+      "step": "Conflict",
+      "say": "",
+      "kind": "fly",
+      "picture": "pictures/3-sad.jpg",
+      "draw": "Exactly the same picture, same forest, same tree, same camera, same flat style and colours, the same three yellow ducklings in the same places (exactly three). The only change: the grey duckling Ducki, in the same place, is now very sad: head hanging down, droopy eyes looking at the ground, a small tear on his cheek, wings hanging. The yellow ducklings still look at him smugly",
+      "refs": [
+        "pictures/2-laugh",
+        "characters/ducki"
+      ],
+      "sad": 700,
+      "fps": 24,
+      "seconds": 3,
+      "from": {
+        "x": 31,
+        "y": 62,
+        "size": 30
+      },
+      "via": {
+        "x": 60,
+        "y": 28
+      },
+      "to": {
+        "x": 106,
+        "y": -14,
+        "size": 8
+      },
+      "flyer": [
+        "pictures/ducki-fly-1.png",
+        "pictures/ducki-fly-2.png"
+      ],
+      "watch": [
+        "pictures/3-watch-1.jpg",
+        "pictures/3-watch-2.jpg"
+      ],
+      "frames": [
+        {
+          "picture": "pictures/3-watch-1.jpg",
+          "refs": [
+            "pictures/3-sad"
+          ],
+          "draw": "Exactly the same picture, same forest, same tree, same camera, same flat style and colours, the same three yellow ducklings in the same places (exactly three). Two changes only: 1) the grey duckling is gone, the place where he stood next to the tree is empty grass with the egg shell pieces still on the ground. 2) The three yellow ducklings tilt their heads up and look up toward the middle of the picture above the tree roots, with smug, satisfied, mean little smirks and half-closed eyes. No grey duckling anywhere"
+        },
+        {
+          "picture": "pictures/3-watch-2.jpg",
+          "refs": [
+            "pictures/3-watch-1"
+          ],
+          "draw": "Exactly the same picture as the reference, pixel for pixel: same forest, same tree, same camera, same style. The three yellow ducklings stay EXACTLY where they are, same size, same bodies, same feet, nobody moves. The only change: each yellow duckling tilts its head further back to look up at the sky in the top right corner, with smug, satisfied, mean little smirks"
+        },
+        {
+          "picture": "pictures/ducki-fly-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "characters/ducki"
+          ],
+          "draw": "Ducki, the small fluffy light grey baby duckling from the Ducki reference picture (same face, big round eyes, dark grey beak, orange webbed feet), flying in side view facing RIGHT, both wings raised high up above his back, feet tucked back, a sad face with droopy eyes and a small tear. Drawn in the same flat 1940s hand-drawn cel animation style with clean thin ink outlines. The duckling alone, centred, on a completely flat plain solid magenta background (pure #FF00FF), no shadow, no ground, nothing else in the picture, no forest"
+        },
+        {
+          "picture": "pictures/ducki-fly-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/ducki-fly-1",
+            "characters/ducki"
+          ],
+          "draw": "The same duckling, same pose, same size, same place, same magenta background as the reference picture. The only change: his wings are pushed down below his body (the downstroke of the flap). The duckling alone on a completely flat plain solid magenta background (pure #FF00FF), nothing else"
+        }
+      ],
+      "wait": 1500,
+      "flap": 5
+    },
+    {
+      "id": "sky",
+      "step": "Conflict",
+      "say": "",
+      "kind": "pan",
+      "picture": "pictures/2-laugh-sad.jpg",
+      "sky": "pictures/4-sky.jpg",
+      "frames": [
+        {
+          "picture": "pictures/4-sky.jpg",
+          "refs": [
+            "pictures/3-watch-2"
+          ],
+          "draw": "The view straight above the reference picture, as if the camera tilted up from the forest floor: along the bottom edge of the picture, the leafy tops of the same tall forest trees, in exactly the same flat 1940s hand-drawn animation style and the same soft misty greens. Above them a wide open soft sky, pale soft blue fading to a warm light near the treetops, with a few flat soft cream-white cartoon clouds. No animals, no birds, nobody in the picture"
+        },
+        {
+          "picture": "pictures/treetops-near.png",
+          "refs": [
+            "pictures/4-sky",
+            "pictures/ducki-fly-1"
+          ],
+          "draw": "A wide row of big round fluffy TREE CROWNS (the leafy tops of tall forest trees) seen from the side, close up, the same deep green trees and the same flat 1940s hand-painted cel style as the trees in the first reference picture, with soft dark green shadows and a few lighter leaf clumps. The crowns fill the whole width of the picture, and the bottom 60% of the picture, their bumpy round tops making a wavy line. Above the crowns, the top 40% of the picture is completely flat plain solid magenta (pure #FF00FF) exactly like the background of the second reference picture. No sky, no trunks visible at the top, no birds, no text"
+        },
+        {
+          "picture": "pictures/3-rise-tall.jpg",
+          "aspect": "9:16",
+          "refs": [
+            "pictures/3-watch-1",
+            "pictures/4-sky"
+          ],
+          "draw": "One very TALL continuous painted background for a camera that moves straight up, in exactly the same flat 1940s hand-painted cel style and the same misty green colours as the first reference picture. From the BOTTOM to the TOP: at the very bottom, the same mossy forest floor with grass and the base of the same big old tree with its roots on the left, like the first reference; above it, the tall tree TRUNKS of the forest going straight up, with soft misty light between them and a few branches; higher up, the big leafy round green TREE CROWNS, the treetops, filling the width; and at the very TOP, above the treetops, open soft blue sky with a few round white clouds, like the second reference picture. The whole picture is one smooth, continuous scene with no breaks. No birds, no ducklings, no animals, no text"
+        }
+      ],
+      "pan": 2.5,
+      "seconds": 2.5,
+      "fps": 24,
+      "flap": 5,
+      "size": 8,
+      "from": {
+        "x": 104,
+        "y": -10
+      },
+      "via": {
+        "x": 70,
+        "y": -45
+      },
+      "to": {
+        "x": 62,
+        "y": -56
+      },
+      "end": {
+        "x": 112,
+        "y": -60
+      },
+      "wait": 0,
+      "rise": {
+        "open": "pictures/4-sky-open.jpg",
+        "near": "pictures/treetops-near.png",
+        "seconds": 4,
+        "forest": "pictures/2-laugh-empty.jpg",
+        "from": {
+          "x": 31,
+          "y": 62,
+          "size": 30
+        },
+        "mid": {
+          "x": 50,
+          "y": 48,
+          "size": 14
+        },
+        "takeoff": 1,
+        "hold": 0.5,
+        "away": 1.4,
+        "tall": "pictures/3-rise-tall.jpg"
+      },
+      "sad": 1200,
+      "flyer": [
+        "pictures/ducki-fly-1.png",
+        "pictures/ducki-fly-2.png"
+      ],
+      "still": true
+    },
+    {
+      "id": "grow",
+      "step": "Conflict",
+      "say": "",
+      "kind": "growDrag",
+      "picture": "pictures/4-sky-open.jpg",
+      "then": "Choose where Ducki will go next!",
+      "fps": 24,
+      "flap": 5,
+      "from": {
+        "x": 12,
+        "y": 50,
+        "size": 9
+      },
+      "to": {
+        "x": 80,
+        "y": 46,
+        "size": 26
+      },
+      "stages": [
+        [
+          "pictures/ducki-fly-1.png",
+          "pictures/ducki-fly-2.png"
+        ],
+        [
+          "pictures/grow-b-1.png",
+          "pictures/grow-b-2.png"
+        ],
+        [
+          "pictures/grow-c-1.png",
+          "pictures/grow-c-2.png"
+        ],
+        [
+          "pictures/grow-d-1.png",
+          "pictures/grow-d-2.png"
+        ]
+      ],
+      "frames": [
+        {
+          "picture": "pictures/grow-b-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/ducki-fly-1",
+            "pictures/grow-c-2"
+          ],
+          "draw": "Ducki the grey duckling from the first reference picture, a little older now: a lanky grey teenage cygnet, bigger body, a longer neck stretched forward, bigger grey wings raised high above the back, the same kind face and big round eyes, a dark grey beak, the same flying pose and style as the bird in the second reference picture. The magenta fills the entire square edge to edge: no border, no frame, no white edge, no scenery, no trees, no ground. Drawn in the same flat 1940s hand-drawn cel animation style with clean thin ink outlines. Flying in side view facing RIGHT. The bird alone, centred, fitting inside the square with space around it, on a completely flat plain solid magenta background (pure #FF00FF)"
+        },
+        {
+          "picture": "pictures/grow-b-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/grow-b-1"
+          ],
+          "draw": "The same bird, same size, same pose, same place, same magenta background as the reference picture. The only change: the wings are pushed down below the body (the downstroke of the flap). The bird alone on a completely flat plain solid magenta background (pure #FF00FF), nothing else"
+        },
+        {
+          "picture": "pictures/grow-c-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/grow-b-1",
+            "characters/big-ducki"
+          ],
+          "draw": "The same bird from the first reference picture, older again: a young swan with a long graceful neck stretched forward, mostly white feathers with a few soft grey patches left, an orange beak with a black base, the same kind face and eyes, both wings raised high up above the back, a calm hopeful face. Drawn in the same flat 1940s hand-drawn cel animation style with clean thin ink outlines, the same as the reference duckling. Flying in side view facing RIGHT, the same flying pose and angle as the reference duckling. The bird alone, centred and fitting inside the square with space around it, on a completely flat plain solid magenta background (pure #FF00FF), no shadow, nothing else"
+        },
+        {
+          "picture": "pictures/grow-c-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/grow-c-1"
+          ],
+          "draw": "The same bird, same size, same pose, same place, same magenta background as the first reference picture. The only change: the wings are pushed down below the body (the downstroke of the flap). The bird alone on a completely flat plain solid magenta background (pure #FF00FF), nothing else"
+        },
+        {
+          "picture": "pictures/grow-d-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/grow-c-1",
+            "characters/big-ducki"
+          ],
+          "draw": "The same bird as in the first reference picture, now fully grown into a big adult swan like the swan in the second reference picture: much bigger and more elegant, a very long slender gracefully curved neck stretched forward, a small elegant head, an orange beak with a black knob at its base, a pure white body, long broad white wings raised high above the back with big wing feathers, kind eyes. A swan, not a duckling. The magenta fills the entire square edge to edge: no border, no frame, no white edge, no scenery, no trees, no ground. Drawn in the same flat 1940s hand-drawn cel animation style with clean thin ink outlines. Flying in side view facing RIGHT. The bird alone, centred, fitting inside the square with space around it, on a completely flat plain solid magenta background (pure #FF00FF)"
+        },
+        {
+          "picture": "pictures/grow-d-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/grow-d-1",
+            "pictures/grow-c-2"
+          ],
+          "draw": "Draw the white swan from the first reference picture in the wing-DOWN pose of the bird in the second reference picture: both big wings pushed down low below the body, wing tips pointing down, the downstroke of the flap. Keep the long neck and swan head exactly as in the first reference. Same size, same place in the square, same colours and style as the first reference. The magenta fills the entire square edge to edge: a completely flat plain solid magenta background (pure #FF00FF), no border, no frame, no scenery, no trees, no ground, nothing else"
+        }
+      ],
+      "wait": 600,
+      "music": "uplift",
+      "fade": true,
+      "refs": [
+        "pictures/4-sky"
+      ],
+      "draw": "The same soft painted sky as the reference picture, in the same flat 1940s hand-animated picture-book style and the same colours, but higher up: only open sky, a soft blue sky getting warmer and lighter toward the bottom, with a few soft round white clouds here and there, the middle of the picture wide open. No trees, no ground, no birds, no text",
+      "hint": "Drag Ducki to the right!",
+      "musicSeconds": 6
+    },
+    {
+      "id": "map",
+      "step": "Choice 1",
+      "say": "",
+      "kind": "map",
+      "picture": "pictures/5-map-three.jpg",
+      "draw": "A storybook adventure map seen from above at a slight angle, like an illustrated island map, in a flat two-dimensional 1940s hand-drawn animation style with soft painted colours and thin ink outlines. Four lands on one big island in a soft blue sea, each with one empty round flat clearing (a plain round patch of light ground, nothing on it) at its centre: TOP LEFT a snowy icy North Pole land with ice hills and icebergs (clearing at 22% from the left, 28% from the top); BOTTOM LEFT an autumn farm with a red barn, orange and golden trees and a very large lake (clearing at 27% from the left, 72% from the top); TOP RIGHT a big city with tall skyscrapers and little traffic lights (clearing at 76% from the left, 27% from the top); BOTTOM RIGHT a green forest with round trees (clearing at 73% from the left, 72% from the top). Winding sandy dotted paths with little wooden bridges connect the four clearings to each other. No characters, no animals, no text, no labels, no letters",
+      "refs": [
+        "general/1-2",
+        "backgrounds/background-1",
+        "pictures/4-sky"
+      ],
+      "spots": [
+        {
+          "id": "penguin",
+          "x": 73,
+          "y": 33,
+          "size": 12,
+          "picture": "pictures/map-penguin.png",
+          "say": "The penguin!",
+          "goto": "north",
+          "cutout": true
+        },
+        {
+          "id": "rooster",
+          "x": 51,
+          "y": 64,
+          "size": 12,
+          "picture": "pictures/map-rooster.png",
+          "say": "The rooster!",
+          "goto": "lake",
+          "cutout": true
+        },
+        {
+          "id": "pigeon",
+          "x": 25,
+          "y": 32,
+          "size": 12,
+          "picture": "pictures/map-pigeon.png",
+          "say": "The pigeon!",
+          "goto": "city",
+          "cutout": true
+        }
+      ],
+      "frames": [
+        {
+          "picture": "pictures/map-penguin.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/map-rooster",
+            "characters/penguin"
+          ],
+          "draw": "A big close-up of ONLY THE HEAD and a little bit of the neck of the round little black and white penguin from the second reference picture, with its orange beak, framed exactly like the rooster in the first reference picture: the WHOLE round head is visible with magenta space above the top of the head and on both sides, the head fills about two thirds of the square, facing the viewer straight on, big happy eyes looking at the viewer, a friendly smile, the neck cut off at the bottom edge of the square. No body, no wings, no flippers, no feet. Same flat 1940s hand-animated cartoon style with soft dark outlines as the first reference. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, exactly like the first reference picture, nothing else, no text"
+        },
+        {
+          "picture": "pictures/map-rooster.png",
+          "aspect": "1:1",
+          "refs": [
+            "characters/chicken"
+          ],
+          "draw": "A head-and-shoulders portrait of a proud friendly white rooster with a red comb and wattle and a yellow beak, facing the viewer straight on, looking right at the viewer with big happy eyes, a friendly smile, chest puffed out. Soft round shapes, flat 1940s hand-animated cartoon style with a soft outline, the same character as the reference picture. The character alone, centred, filling most of the square, on a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no circle, no frame, no badge, no background scenery, no shadow, nothing else, no text"
+        },
+        {
+          "picture": "pictures/map-pigeon.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/map-rooster",
+            "characters/pigeon"
+          ],
+          "draw": "A big close-up of ONLY THE HEAD and a little bit of the neck of the soft grey city pigeon from the second reference picture, with its shimmering green-purple neck and small dark beak, framed exactly like the rooster in the first reference picture: the head fills most of the square, facing the viewer straight on, big happy eyes looking at the viewer, a friendly smile, the neck cut off at the bottom edge of the square. No body, no wings, no flippers, no feet. Same flat 1940s hand-animated cartoon style with soft dark outlines as the first reference. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, exactly like the first reference picture, nothing else, no text"
+        },
+        {
+          "picture": "pictures/map-chick.png",
+          "aspect": "1:1",
+          "refs": [
+            "characters/chick",
+            "pictures/map-penguin"
+          ],
+          "draw": "The fluffy yellow baby chick from the first reference picture, drawn exactly like the penguin in the second reference picture is drawn: alone on a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else at all (no trees, no grass, no ground, no mushrooms, no egg, no scenery). The chick faces the viewer straight on, its face and both big round eyes looking right at the viewer, a happy friendly smile, one little wing waving. Soft round shapes, flat 1940s hand-animated cartoon style with a soft outline. Centred, filling most of the square, no text"
+        },
+        {
+          "picture": "pictures/map-swan.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-stand",
+            "pictures/map-penguin"
+          ],
+          "draw": "A portrait of the same white swan as the first reference picture, drawn exactly like the map portrait of the second reference picture (same framing, size and style): the swan facing the viewer, its long neck up, a warm proud happy smile, sparkling eyes. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/5-map-swans.jpg",
+          "refs": [
+            "pictures/5-map",
+            "pictures/19-swans"
+          ],
+          "draw": "Exactly the same map picture as the first reference: the same four islands in the same places and sizes, the same sea, bridges, paths, colours and flat style. Change nothing on the three other islands. The ONLY change: the bottom-right island is no longer a dense forest. It is now a beautiful peaceful swans island: a clear round blue-green lake in its middle with pink water lilies, soft weeping willow trees around the lake, green grass, and a few tiny white swans on the water, like the second reference picture, seen from the same map view. No animals on the other islands, no text"
+        },
+        {
+          "picture": "pictures/5-map-three.jpg",
+          "refs": [
+            "pictures/5-map-swans"
+          ],
+          "draw": "(made from the earlier map: three islands, the city top left, the snow top right, the farm in the middle at the bottom; redraw only by moving this file away first)"
+        },
+        {
+          "picture": "pictures/5-map-home.jpg",
+          "refs": [
+            "pictures/5-map-swans",
+            "pictures/19-swans"
+          ],
+          "draw": "The same painted sea and the same flat 1940s hand-drawn map style as the first reference picture, seen from the same view. Now there is only ONE island, big and in the middle of the picture: the beautiful swans island, a clear round blue-green lake in its middle with pink water lilies, soft weeping willow trees all around, green grass, warm golden light, a few tiny white swans on the water, like the second reference picture. Open blue sea all around it. No other islands, no animals on land, no text"
+        }
+      ],
+      "fade": true,
+      "hint": "Tap a picture to choose!",
+      "again": "Where will the swan go next?",
+      "finale": {
+        "id": "swan",
+        "picture": "pictures/map-swan.png",
+        "x": 50,
+        "y": 50,
+        "size": 16,
+        "goto": "migrate",
+        "say": "Everyone is happy! Now tap the swan!",
+        "locked": "Help all the friends first!",
+        "map": "pictures/5-map-home.jpg"
+      },
+      "zoom": "0.86"
+    },
+    {
+      "id": "north",
+      "step": "Problem",
+      "say": "",
+      "fade": true,
+      "wait": 3000,
+      "picture": "pictures/6-north.jpg",
+      "draw": "Exactly the same snowy North Pole as the first reference picture: same mountains, river, sky and the same very deep black pit in the same place and size. Remove the old tall thin penguin completely and draw instead the short, ROUND, chubby little penguin from the second and third reference pictures (a big round head almost as wide as his round body, huge expressive eyes, a small orange beak, soft round shapes, the same size as in the third reference picture), standing on the right side of the pit on the snow, looking down at the pit, very sad: eyebrows tilted up, big glistening eyes, a small tear, flippers drooping. No borders, no text",
+      "refs": [
+        "pictures/6-north-base",
+        "characters/penguin",
+        "pictures/9-give"
+      ]
+    },
+    {
+      "id": "arrive",
+      "step": "Problem",
+      "say": "",
+      "kind": "arrive",
+      "picture": "pictures/6-north.jpg",
+      "fps": 24,
+      "flap": 5,
+      "seconds": 2.5,
+      "flyer": [
+        "pictures/grow-d-1.png",
+        "pictures/grow-d-2.png"
+      ],
+      "stand": "pictures/swan-stand.png",
+      "from": {
+        "x": 112,
+        "y": 12,
+        "size": 34
+      },
+      "to": {
+        "x": 11,
+        "y": 52,
+        "size": 34
+      },
+      "cry": [
+        "pictures/6-north-cry-1.jpg",
+        "pictures/6-north-cry-2.jpg"
+      ],
+      "cryEvery": 6,
+      "bubble": {
+        "text": "Help me!",
+        "x": 70,
+        "y": 40,
+        "flip": true
+      },
+      "wait": 4500,
+      "frames": [
+        {
+          "picture": "pictures/swan-stand.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/grow-d-1",
+            "characters/big-ducki"
+          ],
+          "draw": "The same white swan as the first reference picture (same head, orange beak with black base, kind eyes, white feathers, same flat 1940s cel style with thin ink outlines), now standing on the ground in side view facing RIGHT, wings folded neatly on its back, long neck gracefully curved up, a kind gentle face, two dark orange webbed feet on the ground. The swan alone, centred, filling most of the square from top to bottom, on a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, nothing else"
+        },
+        {
+          "picture": "pictures/6-north-cry-1.jpg",
+          "refs": [
+            "pictures/6-north",
+            "characters/penguin"
+          ],
+          "draw": "Exactly the same picture as the reference: same snowy North Pole, same mountains, river, sky, the same very deep black pit in the same place and size, the same penguin in the same place and size, same painted style and colours. No borders, the picture fills the whole frame. The only change: the penguin has turned his head to look LEFT across the pit (toward the left side of the picture), and is crying: big tears streaming from both eyes down his cheeks, eyebrows tilted up, beak open in a sad wail, flippers raised a little"
+        },
+        {
+          "picture": "pictures/6-north-cry-2.jpg",
+          "refs": [
+            "pictures/6-north-cry-1",
+            "characters/penguin"
+          ],
+          "draw": "Exactly the same picture as the reference, everything in the same place and size. The only change: the penguin's tears are in a slightly different place, as if they are falling (the next moment of the crying), his beak a little more closed, his eyes squeezed shut. No borders"
+        }
+      ],
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "13%",
+        "size": "16cqi"
+      },
+      "sound": "none",
+      "voice": "Jessica"
+    },
+    {
+      "id": "pit",
+      "step": "Problem",
+      "say": "",
+      "fade": true,
+      "wait": 2000,
+      "picture": "pictures/7-pit-top.jpg",
+      "draw": "Looking straight down into the same very deep round pit in the ice from the reference picture, seen from directly above, from the pit's edge: a round opening with a thick white snowy rim and icicles all around the edges of the picture, icy blue walls going down and down in rings, getting darker and darker toward the centre, like a deep tunnel. Far, far down at the very bottom in the dark centre, a small soft glow, and in it one small orange fish lying at the bottom, looking up, tiny because it is so deep. Same painted style as the reference: a hand-painted gouache 1940s animated film frame with brush grain and gritty paper texture, muted vintage colours, thin ink outlines. No borders, the picture fills the whole frame, no text",
+      "refs": [
+        "pictures/6-north",
+        "pictures/2-laugh"
+      ]
+    },
+    {
+      "id": "help",
+      "step": "Choice 2",
+      "kind": "choose",
+      "fade": true,
+      "picture": "pictures/6-north-cry-1.jpg",
+      "say": "How can we help the penguin get his fish back?",
+      "voice": "Sarah",
+      "hint": "Tap a picture!",
+      "cry": [
+        "pictures/6-north-cry-1.jpg",
+        "pictures/6-north-cry-2.jpg"
+      ],
+      "cryEvery": 6,
+      "swan": {
+        "x": 11,
+        "y": 52,
+        "size": 34
+      },
+      "stand": "pictures/swan-stand.png",
+      "cards": [
+        {
+          "picture": "pictures/card-neck.png",
+          "goto": "reach",
+          "refs": [
+            "pictures/swan-stand"
+          ],
+          "draw": "The same white swan as the reference picture, standing, with a FUNNY, RIDICULOUSLY LONG stretchy neck, five times longer than normal, winding up and around in a big curly loop across the whole card, its head at the top, a happy proud face. A plain soft icy pale blue background (#dcecf5) edge to edge, NO trees, NO grass, NO ground, no scenery, no border, no text"
+        },
+        {
+          "picture": "pictures/card-rope.png",
+          "goto": "rope",
+          "refs": [
+            "pictures/fish"
+          ],
+          "draw": "A thick coiled brown rope with a loop at one end, like a lasso. A square picture-card illustration, flat 1940s hand-animated cartoon cel style with thin soft ink outlines, centred, filling most of the square, on a plain soft icy pale blue background (#dcecf5) edge to edge, no border, no frame, no text, no letters"
+        },
+        {
+          "picture": "pictures/card-guitar.png",
+          "goto": "guitar",
+          "refs": [
+            "pictures/fish"
+          ],
+          "draw": "A friendly warm wooden acoustic guitar, a few little music notes floating around it. A square picture-card illustration, flat 1940s hand-animated cartoon cel style with thin soft ink outlines, centred, filling most of the square, on a plain soft icy pale blue background (#dcecf5) edge to edge, no border, no frame, no text, no letters"
+        }
+      ]
+    },
+    {
+      "id": "reach",
+      "step": "Problem",
+      "say": "",
+      "kind": "neck",
+      "fade": true,
+      "hint": "Stretch the swan's neck to the hole!",
+      "picture": "pictures/6-north-cry-1.jpg",
+      "cry": [
+        "pictures/6-north-cry-1.jpg",
+        "pictures/6-north-cry-2.jpg"
+      ],
+      "cryEvery": 6,
+      "fps": 24,
+      "stand": "pictures/swan-stand.png",
+      "swan": {
+        "x": 11,
+        "y": 52,
+        "size": 34
+      },
+      "pit": {
+        "x": 42,
+        "y": 75,
+        "rx": 22,
+        "ry": 9
+      },
+      "arrow": {
+        "x": 42,
+        "y": 54
+      },
+      "sayHint": true
+    },
+    {
+      "id": "dive",
+      "step": "Problem",
+      "say": "",
+      "kind": "dive",
+      "fade": true,
+      "wait": 500,
+      "picture": "pictures/7-pit-top.jpg",
+      "stand": "pictures/swan-stand.png",
+      "seconds": 7,
+      "spikes": [
+        {
+          "side": "right",
+          "y": 0.85,
+          "len": 0.33
+        },
+        {
+          "side": "left",
+          "y": 1.45,
+          "len": 0.62
+        },
+        {
+          "side": "right",
+          "y": 2,
+          "len": 0.36
+        },
+        {
+          "side": "left",
+          "y": 2.6,
+          "len": 0.66
+        },
+        {
+          "side": "right",
+          "y": 3.15,
+          "len": 0.28
+        },
+        {
+          "side": "left",
+          "y": 3.7,
+          "len": 0.58
+        }
+      ],
+      "frames": [
+        {
+          "picture": "pictures/fish.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/8-pit-bottom"
+          ],
+          "draw": "The same small orange fish as in the reference picture (same face, big round worried eyes, orange fins, same flat 1940s hand-drawn cel style with thin ink outlines), lying on its belly, seen from the front a little from above, looking up, a little scared but cute. The fish alone, centred, filling about half of the square, on a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, nothing else"
+        },
+        {
+          "picture": "pictures/swan-open.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-stand"
+          ],
+          "draw": "Exactly the same picture as the reference: the same white swan, same size, same position in the square, same pose, same flat 1940s cel style and thin outlines, the same flat magenta background. Only change this: the swan's orange beak is WIDE OPEN, as if to catch something. The head stays exactly where it is. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        }
+      ],
+      "fish": "pictures/fish.png",
+      "open": "pictures/swan-open.png",
+      "up": 5,
+      "upSpikes": [
+        {
+          "side": "left",
+          "y": 0.7,
+          "len": 0.5
+        },
+        {
+          "side": "right",
+          "y": 1.3,
+          "len": 0.55
+        },
+        {
+          "side": "left",
+          "y": 1.9,
+          "len": 0.45
+        },
+        {
+          "side": "right",
+          "y": 2.5,
+          "len": 0.5
+        },
+        {
+          "side": "left",
+          "y": 3.1,
+          "len": 0.52
+        }
+      ],
+      "hint": "Move the swan past the ice!"
+    },
+    {
+      "id": "deliver",
+      "step": "Happy ending",
+      "kind": "deliver",
+      "say": "",
+      "fade": true,
+      "next": "map",
+      "helped": "penguin",
+      "picture": "pictures/13-wait.jpg",
+      "stand": "pictures/swan-stand.png",
+      "fish": "pictures/fish.png",
+      "swan": {
+        "x": 11,
+        "y": 52,
+        "size": 34
+      },
+      "pit": {
+        "x": 42,
+        "y": 75
+      },
+      "mouth": {
+        "x": 70.5,
+        "y": 55
+      },
+      "open": "pictures/13-open.jpg",
+      "swallow": [
+        "pictures/13-swallow-1.jpg",
+        "pictures/13-swallow-2.jpg"
+      ],
+      "happy": [
+        "pictures/13-happy.jpg",
+        "pictures/13-jump.jpg"
+      ],
+      "refs": [
+        "pictures/6-north",
+        "characters/penguin"
+      ],
+      "draw": "Exactly the same snowy North Pole picture as the first reference picture: same mountains, sky, the same deep black pit in the same place and size, and the same round little penguin in the same place and size, same style. No swan, no other animals, no text. Only change the penguin like this: the penguin no longer cries: no tears, he stands patiently with an excited, hopeful, expectant look, little flippers together, looking up.",
+      "frames": [
+        {
+          "picture": "pictures/13-open.jpg",
+          "refs": [
+            "pictures/6-north",
+            "characters/penguin"
+          ],
+          "draw": "Exactly the same snowy North Pole picture as the first reference picture: same mountains, sky, the same deep black pit in the same place and size, and the same round little penguin in the same place and size, same style. No swan, no other animals, no text. Only change the penguin like this: the penguin looks up with his beak WIDE OPEN, waiting to catch something in his mouth, eyes sparkling, no tears."
+        },
+        {
+          "picture": "pictures/13-swallow-1.jpg",
+          "refs": [
+            "pictures/6-north",
+            "characters/penguin"
+          ],
+          "draw": "Exactly the same snowy North Pole picture as the first reference picture: same mountains, sky, the same deep black pit in the same place and size, and the same round little penguin in the same place and size, same style. No swan, no other animals, no text. Only change the penguin like this: the penguin has his beak closed with round full cheeks, gulping something down, eyes closed happily, no tears."
+        },
+        {
+          "picture": "pictures/13-swallow-2.jpg",
+          "refs": [
+            "pictures/6-north",
+            "characters/penguin"
+          ],
+          "draw": "Exactly the same snowy North Pole picture as the first reference picture: same mountains, sky, the same deep black pit in the same place and size, and the same round little penguin in the same place and size, same style. No swan, no other animals, no text. Only change the penguin like this: the penguin swallows with a big GULP, eyes squeezed shut, a happy smile, one flipper on his tummy, no tears."
+        },
+        {
+          "picture": "pictures/13-happy.jpg",
+          "refs": [
+            "pictures/6-north",
+            "characters/penguin"
+          ],
+          "draw": "Exactly the same snowy North Pole picture as the first reference picture: same mountains, sky, the same deep black pit in the same place and size, and the same round little penguin in the same place and size, same style. No swan, no other animals, no text. Only change the penguin like this: the penguin is super happy, pink blushing cheeks, huge smile, both flippers up in the air, no tears."
+        },
+        {
+          "picture": "pictures/13-jump.jpg",
+          "refs": [
+            "pictures/6-north",
+            "characters/penguin"
+          ],
+          "draw": "Exactly the same snowy North Pole picture as the first reference picture: same mountains, sky, the same deep black pit in the same place and size, and the same round little penguin in the same place and size, same style. No swan, no other animals, no text. Only change the penguin like this: the penguin JUMPS high up in the air with joy, feet off the ground, pink blushing cheeks, huge smile, flippers up, no tears."
+        }
+      ],
+      "praise": "The penguin ate, thanks to your long neck!!"
+    },
+    {
+      "id": "rope",
+      "step": "Choice 2",
+      "kind": "rope",
+      "say": "",
+      "next": "help",
+      "picture": "pictures/6-north-cry-1.jpg",
+      "cry": [
+        "pictures/6-north-cry-1.jpg",
+        "pictures/6-north-cry-2.jpg"
+      ],
+      "cryEvery": 6,
+      "waiting": "pictures/13-wait.jpg",
+      "swan": {
+        "x": 11,
+        "y": 52,
+        "size": 34
+      },
+      "stand": "pictures/swan-stand.png",
+      "coil": "pictures/rope-coil.png",
+      "wing": {
+        "x": 15,
+        "y": 60
+      },
+      "pit": {
+        "x": 42,
+        "y": 75,
+        "rx": 20,
+        "ry": 8
+      },
+      "hint": "Tap the swan!",
+      "frames": [
+        {
+          "picture": "pictures/rope-coil.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/guitar"
+          ],
+          "draw": "A thick coiled brown rope, neatly wound in a round coil, flat 1940s cartoon style with thin outlines, centred, filling half of the square. Draw it on a plain flat magenta background exactly like the background of the reference picture: the whole square pure flat magenta #FF00FF edge to edge. NO trees, NO grass, NO ground, NO frame, no scenery at all. No text"
+        }
+      ],
+      "dragHint": "Drag the rope into the hole!",
+      "pullHint": "Tap the arrow!"
+    },
+    {
+      "id": "guitar",
+      "step": "Choice 2",
+      "kind": "guitar",
+      "say": "",
+      "next": "help",
+      "picture": "pictures/6-north-cry-1.jpg",
+      "cry": [
+        "pictures/6-north-cry-1.jpg",
+        "pictures/6-north-cry-2.jpg"
+      ],
+      "cryEvery": 6,
+      "waiting": "pictures/13-wait.jpg",
+      "swan": {
+        "x": 11,
+        "y": 52,
+        "size": 34
+      },
+      "stand": "pictures/swan-stand.png",
+      "guitar": "pictures/guitar.png",
+      "holding": "pictures/swan-guitar.png",
+      "sing": [
+        "pictures/swan-sing-1.png",
+        "pictures/swan-sing-2.png"
+      ],
+      "sad": "pictures/swan-sad.png",
+      "song": "",
+      "seconds": 3,
+      "cryAt": 2.85,
+      "hint": "Tap the swan!",
+      "frames": [
+        {
+          "picture": "pictures/guitar.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/card-guitar"
+          ],
+          "draw": "The same warm wooden acoustic guitar as the reference, alone, upright, no music notes. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/swan-guitar.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-stand",
+            "pictures/guitar"
+          ],
+          "draw": "The same white swan as the first reference picture, same size and place in the square, standing in side view facing right, opening its wings forward and holding the wooden guitar from the second reference picture in its wings, ready to play, a happy smile. Flat 1940s cel style with thin soft outlines. Draw it on a plain flat magenta background exactly like the background of the reference swan picture: the whole square is pure flat magenta #FF00FF from edge to edge. NO trees, NO grass, NO forest, NO ground, NO frame, NO border, NO shadow, no scenery at all, nothing behind the swan. No text"
+        },
+        {
+          "picture": "pictures/swan-sing-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-guitar"
+          ],
+          "draw": "Exactly the same picture as the reference (same swan holding the same guitar, same size, position, style, same flat magenta background with nothing else). Only change: the swan sings with its eyes closed and beak open, head tilted a little up, strumming the guitar. Draw it on a plain flat magenta background exactly like the background of the reference swan picture: the whole square is pure flat magenta #FF00FF from edge to edge. NO trees, NO grass, NO forest, NO ground, NO frame, NO border, NO shadow, no scenery at all, nothing behind the swan. No text"
+        },
+        {
+          "picture": "pictures/swan-sing-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-guitar"
+          ],
+          "draw": "Exactly the same picture as the reference (same swan holding the same guitar, same size, position, style, same flat magenta background with nothing else). Only change: the swan sings with its eyes closed and beak open, head tilted a little down, swaying, strumming the guitar. Draw it on a plain flat magenta background exactly like the background of the reference swan picture: the whole square is pure flat magenta #FF00FF from edge to edge. NO trees, NO grass, NO forest, NO ground, NO frame, NO border, NO shadow, no scenery at all, nothing behind the swan. No text"
+        },
+        {
+          "picture": "pictures/swan-sad.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-stand"
+          ],
+          "draw": "Exactly the same picture as the reference: the same white swan, same size, same position in the square, same pose, same flat 1940s cel style and thin outlines, the same flat magenta background. Only change this: the swan looks sad and disappointed, eyebrows down, head a little lower, a small sad mouth."
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "step": "Problem",
+      "kind": "street",
+      "say": "",
+      "fade": true,
+      "picture": "pictures/10-street.jpg",
+      "refs": [
+        "backgrounds/new-york",
+        "pictures/5-map-three"
+      ],
+      "draw": "A city street drawn in ONE-POINT PERSPECTIVE, the vanishing point exactly in the middle of the picture on the horizon line. A straight grey asphalt road starts wide at the bottom of the picture and narrows to the vanishing point in the middle, with a dashed white centre line. On the LEFT and on the RIGHT of the road, a flat light grey SIDEWALK with a clear curb also runs in perspective to the vanishing point. At the very bottom of the picture a wide white zebra CROSSWALK with thick white stripes crosses the road from the left sidewalk to the right sidewalk. On both sides, along the sidewalks, tall old New York style buildings made of RED BRICK, with many rows of windows with white frames, black iron fire escapes, cornices and doorways with steps, also in perspective toward the vanishing point. A soft hazy sky in the small gap between the buildings at the end of the street. The road and the sidewalks are completely EMPTY: no cars, no animals, no people. Flat 1940s hand-drawn picture-book style with soft dark brown lines and warm muted colours, no text, no signs with letters",
+      "frames": [
+        {
+          "picture": "pictures/car-back.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-wings"
+          ],
+          "draw": "One round old-fashioned 1940s cartoon car seen straight from BEHIND (its back, with two round red tail lights, a small rear window, the back bumper and two tyres), painted a soft muted dusty teal, centred, filling about two thirds of the square. Flat 1940s cartoon style with a soft dark brown outline. On a completely flat plain solid magenta background (pure #FF00FF) exactly like the background of the reference picture, edge to edge, no ground, no shadow, no road, nothing else, no text"
+        },
+        {
+          "picture": "pictures/pigeon-stand.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/map-pigeon",
+            "pictures/swan-wings"
+          ],
+          "draw": "The same soft grey city pigeon as the first reference picture, full body from head to feet, standing in side view facing LEFT, looking a little worried, feet together on the ground. Flat 1940s cartoon style with a soft dark brown outline. On a completely flat plain solid magenta background (pure #FF00FF) exactly like the background of the second reference picture, edge to edge, no ground, no shadow, nothing else, no text"
+        },
+        {
+          "picture": "pictures/car-front.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/car-back"
+          ],
+          "draw": "The same round old-fashioned 1940s cartoon car as the reference picture, same soft dusty teal colour, now seen straight from the FRONT: two round headlights, a chrome grille, the front bumper, the windscreen with soft light blue glass, two tyres. Centred, filling about two thirds of the square. Flat 1940s cartoon style with a soft dark brown outline. The windows are pale blue glass, never pink. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, nothing else, no text"
+        }
+      ],
+      "car": "pictures/car-front.png",
+      "pigeon": "pictures/pigeon-stand.png",
+      "vp": {
+        "x": 50,
+        "y": 57
+      },
+      "lanes": [
+        33,
+        67
+      ],
+      "carSize": 22,
+      "carHues": [
+        0,
+        150,
+        200,
+        -150,
+        40,
+        100
+      ],
+      "pigeonAt": {
+        "x": 84,
+        "y": 77,
+        "size": 7
+      },
+      "every": 1.6,
+      "speed": 0.035,
+      "flyer": [
+        "pictures/grow-d-1.png",
+        "pictures/grow-d-2.png"
+      ],
+      "stand": "pictures/swan-stand.png",
+      "swanFrom": {
+        "x": 112,
+        "y": 18,
+        "size": 18
+      },
+      "swanAt": {
+        "x": 93,
+        "y": 71,
+        "size": 13
+      },
+      "flySeconds": 2.5,
+      "before": 1500,
+      "bubble": {
+        "text": "Help me cross the road!",
+        "x": 80,
+        "y": 64,
+        "flip": true
+      },
+      "voice": "Jessica",
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "14%",
+        "size": "14cqi"
+      },
+      "wait": 3000,
+      "next": "cross"
+    },
+    {
+      "id": "beak",
+      "step": "Happy ending",
+      "like": "lake",
+      "picture": "pictures/14-lake.jpg",
+      "say": "",
+      "kind": "carry",
+      "next": "map",
+      "helped": "rooster",
+      "held": "pictures/rooster-held.png",
+      "happy": [
+        "pictures/rooster-happy.png",
+        "pictures/rooster-jump.png"
+      ],
+      "stand": "pictures/swan-stand.png",
+      "drag": "Drag Ducki to save the chicken!",
+      "hint": "Drag Ducki to the chicken!",
+      "grab": "beak",
+      "thanks": "Thank you! Thank you! You saved my life! What would I do without your strong beak?!",
+      "voice": "Jessica",
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "18%",
+        "size": "9cqi"
+      },
+      "praise": "You saved the chicken's life! Thanks to your strong beak!"
+    },
+    {
+      "id": "cross",
+      "step": "Choice 2",
+      "kind": "crossing",
+      "say": "",
+      "fade": true,
+      "still": true,
+      "next": "city-end",
+      "picture": "pictures/11-top.jpg",
+      "refs": [
+        "pictures/10-street"
+      ],
+      "draw": "A city crossroad street seen from DIRECTLY ABOVE (top-down, like a map), flat 1940s hand-drawn style, colours like the reference picture. ONE straight grey asphalt road runs vertically from the very top to the very bottom of the picture, in the middle, from 36% to 64% of the width, with a dashed white centre line. On both sides of the road a light grey SIDEWALK with a curb, from 28% to 36% and from 64% to 72% of the width, running the full height. On the far left and far right the flat roofs of red brick buildings seen from above, with chimneys and water tanks. A BIG, very clear white zebra CROSSWALK with thick white stripes crosses the whole road from the left sidewalk to the right sidewalk, from 62% to 80% of the picture height. No side streets, no cars, no animals, no people, no text",
+      "frames": [
+        {
+          "picture": "pictures/car-top-down.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/car-back"
+          ],
+          "draw": "The same round old-fashioned 1940s cartoon car as the reference picture, same soft dusty teal colour, now seen from directly ABOVE (top-down view): the round teal roof, the bonnet and the boot, pointing straight DOWN (its front at the bottom of the square). The windscreen and rear window are pale light blue glass, never pink. Centred, filling about two thirds of the square height. Flat 1940s cartoon style with a soft dark brown outline. On a completely flat plain solid magenta background (pure #FF00FF), edge to edge, nothing else, no text"
+        },
+        {
+          "picture": "pictures/pigeon-top.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/pigeon-stand"
+          ],
+          "draw": "A soft grey city pigeon seen from DIRECTLY ABOVE, like a bird seen from a high window: we see only its round grey BACK with the two folded grey wings with dark stripes, the tail at the bottom, and the top of its small round head with the shiny green-purple neck at the top, the beak pointing UP. We do not see its face or its belly. Flat 1940s cartoon style with a soft dark brown outline, centred, filling half of the square. On a completely flat plain solid magenta background (pure #FF00FF), edge to edge, nothing else, no text"
+        }
+      ],
+      "car": "pictures/car-top-down.png",
+      "pigeon": "pictures/pigeon-top.png",
+      "zebra": {
+        "x0": 43.3,
+        "x1": 57.3,
+        "y0": 80,
+        "y1": 97
+      },
+      "lanes": [
+        47,
+        53.5
+      ],
+      "carSize": 9,
+      "carHues": [
+        0,
+        150,
+        200,
+        -150,
+        40,
+        100
+      ],
+      "pigeonAt": {
+        "x": 60.5,
+        "y": 88,
+        "size": 3.6
+      },
+      "every": 1.3,
+      "speed": 0.85,
+      "hint": "Use the arrows to stop the cars!",
+      "wings": "pictures/swan-wings.png",
+      "swan": {
+        "y": 73,
+        "size": 7.5
+      },
+      "goal": 10,
+      "swanSpeed": 0.7,
+      "pigeonTo": 39,
+      "cheer": "Hooray! The pigeon crossed the road!",
+      "wait": 600,
+      "stopFor": 10,
+      "waitMin": 0.4,
+      "waitMax": 1.4,
+      "apart": 0.6,
+      "carSpace": 4
+    },
+    {
+      "id": "city-end",
+      "step": "Happy ending",
+      "kind": "street",
+      "like": "city",
+      "say": "",
+      "fade": true,
+      "still": true,
+      "helped": "pigeon",
+      "next": "map",
+      "pigeonAt": {
+        "x": 15,
+        "y": 77,
+        "size": 7
+      },
+      "swanFrom": {
+        "x": 112,
+        "y": 18,
+        "size": 18
+      },
+      "swanAt": {
+        "x": 6,
+        "y": 71,
+        "size": 13
+      },
+      "swanFaceRight": true,
+      "flySeconds": 3,
+      "before": 800,
+      "bubble": {
+        "text": "Thank you so much, swan!",
+        "x": 22,
+        "y": 62
+      },
+      "confetti": true,
+      "wait": 3000,
+      "voice": "Jessica",
+      "praise": "Good job!! Your long wings came in handy to help the pigeon!!"
+    },
+    {
+      "id": "lake",
+      "step": "Problem",
+      "kind": "lake",
+      "say": "",
+      "fade": true,
+      "picture": "pictures/14-lake.jpg",
+      "refs": [
+        "backgrounds/lake-close-up",
+        "pictures/5-map"
+      ],
+      "draw": "A wide calm autumn lake in the countryside, flat two-dimensional 1940s hand-animated cartoon style with soft brushy painted colours like the first reference picture. The lake fills the middle and right of the picture. On the LEFT side (the left quarter of the picture) is the grassy dry shore of the lake, a soft green and golden bank with a few small stones. Far away in the distance behind the lake: a little farm with a red barn, a fence and golden autumn trees under a soft misty sky. Gentle ripples on the water. No animals, no people, no text, no borders",
+      "swan": {
+        "x": 80,
+        "y": 42,
+        "size": 22
+      },
+      "rooster": {
+        "x": 66,
+        "y": 57,
+        "size": 16
+      },
+      "shore": {
+        "x": -50,
+        "y": 60
+      },
+      "zoom": 1.25,
+      "fly": [
+        "pictures/grow-d-1.png",
+        "pictures/grow-d-2.png"
+      ],
+      "worried": [
+        "pictures/grow-d-1.png",
+        "pictures/grow-d-2.png"
+      ],
+      "drown": [
+        "pictures/rooster-drown-1.png",
+        "pictures/rooster-drown-mid.png",
+        "pictures/rooster-drown-2.png",
+        "pictures/rooster-drown-mid.png"
+      ],
+      "calm": "pictures/rooster-calm.png",
+      "from": {
+        "x": 115,
+        "y": 18,
+        "size": 22
+      },
+      "seconds": 2.5,
+      "fps": 24,
+      "flap": 5,
+      "bubble": {
+        "text": "Help! Help!",
+        "x": 64,
+        "y": 45,
+        "flip": true
+      },
+      "voice": "Jessica",
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "10.5%",
+        "size": "16cqi"
+      },
+      "frames": [
+        {
+          "picture": "pictures/rooster-drown-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/map-rooster"
+          ],
+          "draw": "The same cartoon rooster as the first reference picture (same red comb, yellow beak, white and brown feathers), flat 1940s hand-animated cel style, thin soft outlines. The rooster is stuck in water: only his head, neck and both wings are above a small ring of light blue splashing water at the bottom of the picture, his body hidden under the water. Wings flailing UP wildly, beak open crying for help, scared worried eyes. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/rooster-drown-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/map-rooster"
+          ],
+          "draw": "The same cartoon rooster as the first reference picture (same red comb, yellow beak, white and brown feathers), flat 1940s hand-animated cel style, thin soft outlines. The rooster is stuck in water: only his head, neck and both wings are above a small ring of light blue splashing water at the bottom of the picture, his body hidden under the water. Wings flailing DOWN to the sides wildly, beak open, scared eyes, water drops flying. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/rooster-calm.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/map-rooster"
+          ],
+          "draw": "The same cartoon rooster as the first reference picture (same red comb, yellow beak, white and brown feathers), flat 1940s hand-animated cel style, thin soft outlines. The rooster is in the water: only his head, neck and wings are above a small ring of calm light blue water at the bottom of the picture. He is calm now, no tears, looking up with a hopeful patient face. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/rooster-held.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/map-rooster"
+          ],
+          "draw": "The same cartoon rooster as the first reference picture (same red comb, yellow beak, white and brown feathers), flat 1940s hand-animated cel style, thin soft outlines. The rooster's whole body from comb to feet, hanging in the air with his wings lifted a little, wet with a few water drops, legs dangling, a relieved hopeful face, seen from the side facing right. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/rooster-happy.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/rooster-held"
+          ],
+          "draw": "The same cartoon rooster as the first reference picture (same red comb, yellow beak, white and brown feathers), flat 1940s hand-animated cel style, thin soft outlines. The rooster's whole body standing on his feet, super happy, pink blushing cheeks, huge smile, wings up in the air, facing right. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/rooster-jump.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/rooster-held"
+          ],
+          "draw": "The same cartoon rooster as the first reference picture (same red comb, yellow beak, white and brown feathers), flat 1940s hand-animated cel style, thin soft outlines. The rooster's whole body JUMPING up in the air with joy, feet off the ground, pink blushing cheeks, huge smile, wings up, facing right. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/swan-bigwings-1.png",
+          "aspect": "1:1",
+          "refs": [],
+          "draw": "A funny cartoon of a white cartoon swan with an orange beak with a black base, kind dark eyes and white feathers, flying in side view facing right, with ABSURDLY GIGANTIC wings: each wing is as long as four swans, the huge wings spread wide up and out filling the whole width of the square, the little swan body small in the middle, a brave determined face, two orange webbed feet hanging down ready to grab. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/swan-bigwings-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-bigwings-1"
+          ],
+          "draw": "Exactly the same picture as the reference: the same swan with the same GIANT wings, same size and place, same flat magenta background (pure #FF00FF) with nothing else. Only change: the giant wings now flap DOWN, the other half of a wing beat."
+        },
+        {
+          "picture": "pictures/swan-bigbeak.png",
+          "aspect": "1:1",
+          "refs": [],
+          "draw": "A funny cartoon of a white cartoon swan with an orange beak with a black base, kind dark eyes and white feathers, flying in side view facing right, with an ABSURDLY GIGANTIC orange beak, the beak much longer than the swan's whole body and very wide like a giant pelican beak, closed, a proud determined face, normal-size white wings. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/swan-bigbeak-open.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-bigbeak"
+          ],
+          "draw": "Exactly the same picture as the reference: the same swan with the same GIANT orange beak, same size and place, same flat magenta background (pure #FF00FF) with nothing else. Only change: the giant beak is WIDE OPEN, snapping to catch something."
+        },
+        {
+          "picture": "pictures/grain.png",
+          "aspect": "1:1",
+          "refs": [
+            "general/1"
+          ],
+          "draw": "A small bunch of golden wheat grains and two little ears of wheat, flat 1940s cartoon style with thin outlines, centred, filling half of the square. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, no ground, no shadow, no border, no scenery, nothing else, no text"
+        },
+        {
+          "picture": "pictures/rooster-drown-mid.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/rooster-drown-1",
+            "pictures/rooster-drown-2"
+          ],
+          "draw": "Exactly the same rooster, same size and place in the square, same ring of light blue water at the bottom, same style, same flat magenta background (pure #FF00FF) with nothing else, as the two reference pictures. This is the IN-BETWEEN drawing of the two references: both wings held straight out to the sides, halfway between up and down, beak open, scared eyes, a few water drops."
+        },
+        {
+          "picture": "pictures/14-lake-left.jpg",
+          "refs": [
+            "pictures/14-lake"
+          ],
+          "draw": "The land that continues to the LEFT of the reference picture, in exactly the same style, colours, light and autumn mood, as if the camera moved left. The RIGHT edge of this picture continues straight into the LEFT edge of the reference: the same big dark tree trunk with its leafy branches stands at the very right edge, the same yellow autumn grass. To the left of the tree: a wide soft flat green and golden grassy meadow that covers the whole bottom half of the picture, a few small autumn bushes and flowers, a wooden fence and soft autumn trees far behind, misty sky. No water, no lake, no animals, no text"
+        }
+      ],
+      "zoomAt": "80% 55%",
+      "swanFlip": true,
+      "look": 1200,
+      "land": {
+        "x0": -88,
+        "x1": -18,
+        "y0": 40,
+        "y1": 80
+      },
+      "extend": "pictures/14-lake-left.jpg",
+      "ground": 68
+    },
+    {
+      "id": "lake-help",
+      "step": "Choice 2",
+      "kind": "choose",
+      "say": "How can we help the rooster get out of the lake?",
+      "voice": "Sarah",
+      "picture": "pictures/14-lake.jpg",
+      "like": "lake",
+      "hint": "Tap a picture!",
+      "cards": [
+        {
+          "picture": "pictures/card-beak.png",
+          "goto": "beak",
+          "refs": [
+            "pictures/swan-stand"
+          ],
+          "draw": "A big close-up of the head of the white swan from the reference picture, showing its strong orange beak with the black base, the beak a little open, ready to pick something up, a friendly face. A plain soft icy pale blue background (#dcecf5) edge to edge, no scenery, no border, no text"
+        },
+        {
+          "picture": "pictures/card-wood.png",
+          "goto": "wood",
+          "refs": [],
+          "draw": "A plain brown piece of wood, a short flat log plank with bark and one little knot, flat 1940s cartoon style with thin outlines. A plain soft icy pale blue background (#dcecf5) edge to edge, no scenery, no border, no text"
+        },
+        {
+          "picture": "pictures/card-feet.png",
+          "goto": "feet",
+          "refs": [
+            "pictures/swan-stand"
+          ],
+          "draw": "The two big orange webbed feet of the white swan from the reference picture, close up, toes spread wide, ready to grab. Only the feet and a little bit of white feathers above them. A plain soft icy pale blue background (#dcecf5) edge to edge, no scenery, no border, no text"
+        }
+      ]
+    },
+    {
+      "id": "feet",
+      "step": "Happy ending",
+      "like": "lake",
+      "picture": "pictures/14-lake.jpg",
+      "say": "",
+      "kind": "carry",
+      "next": "map",
+      "helped": "rooster",
+      "held": "pictures/rooster-held.png",
+      "happy": [
+        "pictures/rooster-happy.png",
+        "pictures/rooster-jump.png"
+      ],
+      "stand": "pictures/swan-stand.png",
+      "drag": "Drag Ducki to save the chicken!",
+      "hint": "Drag Ducki to the chicken!",
+      "grab": "feet",
+      "thanks": "Thank you! Thank you! You saved my life! What would I do without your strong feet?!",
+      "voice": "Jessica",
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "18%",
+        "size": "9cqi"
+      },
+      "praise": "You saved the chicken's life! Thanks to your strong feet!"
+    },
+    {
+      "id": "wood",
+      "step": "Choice 2",
+      "kind": "wood",
+      "like": "lake",
+      "say": "",
+      "next": "lake-help",
+      "picture": "pictures/14-lake.jpg",
+      "wood": "pictures/wood.png",
+      "pick": {
+        "x": -45,
+        "y": 66
+      },
+      "seconds": 3,
+      "frames": [
+        {
+          "picture": "pictures/wood.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/card-wood"
+          ],
+          "draw": "The same piece of wood as the reference picture, alone, lying flat, seen from the side, flat 1940s cartoon style with thin outlines. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "step": "Problem",
+      "kind": "descend",
+      "say": "",
+      "fade": true,
+      "picture": "pictures/16-floor.jpg",
+      "draw": "The mossy forest floor at the foot of a huge old tree, seen from the ground, in the same misty green forest. The thick brown trunk and its big roots fill the LEFT third of the picture. The middle and right are a soft open mossy clearing with a few ferns and little stones. Soft misty green light. No animals, no nest, no mushrooms in the middle",
+      "tall": "pictures/15-tree-chicks.jpg",
+      "seconds": 5,
+      "frames": [
+        {
+          "picture": "pictures/15-tree.jpg",
+          "aspect": "9:16",
+          "refs": [
+            "pictures/16-floor"
+          ],
+          "draw": "One very tall old forest tree seen from the side, filling the whole tall picture: its leafy green top at the very top of the picture, the long brown trunk going all the way down, and its roots on the mossy forest floor at the very bottom, exactly like the ground in the reference picture. Halfway up, at about 40% from the top, on a thick branch sticking out to the right, sits a small round EMPTY bird's nest of twigs. Misty green forest behind. No animals"
+        }
+      ]
+    },
+    {
+      "id": "chick-arrive",
+      "step": "Problem",
+      "kind": "arrive",
+      "say": "",
+      "picture": "pictures/16-floor.jpg",
+      "from": {
+        "x": -15,
+        "y": 22,
+        "size": 26
+      },
+      "to": {
+        "x": 38,
+        "y": 66,
+        "size": 26
+      },
+      "noMirror": true,
+      "fps": 24,
+      "flap": 5,
+      "seconds": 2.5,
+      "flyer": [
+        "pictures/grow-d-1.png",
+        "pictures/grow-d-2.png"
+      ],
+      "stand": "pictures/swan-stand.png",
+      "sound": "peep",
+      "voice": "Jessica",
+      "actor": {
+        "frames": [
+          "pictures/chick-cry-1.png",
+          "pictures/chick-cry-2.png"
+        ],
+        "x": 68,
+        "y": 73,
+        "size": 14,
+        "every": 6
+      },
+      "bubble": {
+        "text": "I fell out of my nest!",
+        "x": 71,
+        "y": 58,
+        "flip": true
+      },
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "13%",
+        "size": "12cqi"
+      },
+      "wait": 4000,
+      "frames": [
+        {
+          "picture": "pictures/chick-cry-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "characters/chick",
+            "pictures/map-chick"
+          ],
+          "draw": "The same little round fluffy yellow baby chick as the reference pictures (same big eyes, little orange beak, same flat 1940s cel style with thin soft outlines), full body, sitting on the ground in side view facing LEFT. She is crying, big tears, eyes squeezed, beak open, sad, little wings down. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/chick-cry-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "characters/chick",
+            "pictures/map-chick"
+          ],
+          "draw": "The same little round fluffy yellow baby chick as the reference pictures (same big eyes, little orange beak, same flat 1940s cel style with thin soft outlines), full body, sitting on the ground in side view facing LEFT. She is crying, big tears rolling down, eyes looking up sadly, beak open, one little wing rubbing her eye. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/chick-calm.png",
+          "aspect": "1:1",
+          "refs": [
+            "characters/chick",
+            "pictures/map-chick"
+          ],
+          "draw": "The same little round fluffy yellow baby chick as the reference pictures (same big eyes, little orange beak, same flat 1940s cel style with thin soft outlines), full body, sitting on the ground in side view facing LEFT. She has stopped crying, looking at a flower with a small hopeful smile, a little tear still on her cheek. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/chick-happy.png",
+          "aspect": "1:1",
+          "refs": [
+            "characters/chick",
+            "pictures/map-chick"
+          ],
+          "draw": "The same little round fluffy yellow baby chick as the reference pictures (same big eyes, little orange beak, same flat 1940s cel style with thin soft outlines), full body, sitting on the ground in side view facing LEFT. She is very happy, big smile, pink blushing cheeks, little wings up. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        }
+      ]
+    },
+    {
+      "id": "chick-help",
+      "step": "Choice 2",
+      "kind": "choose",
+      "say": "How can we help the chick get back to her nest?",
+      "voice": "Sarah",
+      "hint": "Tap a picture!",
+      "picture": "pictures/16-floor.jpg",
+      "swan": {
+        "x": 38,
+        "y": 66,
+        "size": 26
+      },
+      "stand": "pictures/swan-stand.png",
+      "actor": {
+        "frames": [
+          "pictures/chick-cry-1.png",
+          "pictures/chick-cry-2.png"
+        ],
+        "x": 68,
+        "y": 73,
+        "size": 14,
+        "every": 6
+      },
+      "cards": [
+        {
+          "picture": "pictures/card-glass.png",
+          "goto": "glass",
+          "draw": "A big round magnifying glass with a wooden handle, shiny glass. A plain soft icy pale blue background (#dcecf5) edge to edge, no scenery, no border, no text"
+        },
+        {
+          "picture": "pictures/card-wings.png",
+          "goto": "lift",
+          "refs": [
+            "pictures/swan-wings"
+          ],
+          "draw": "The same white swan as the reference picture, seen from the front, both big strong white wings spread wide open, a brave friendly face. A plain soft icy pale blue background (#dcecf5) edge to edge, no scenery, no border, no text"
+        },
+        {
+          "picture": "pictures/card-flower.png",
+          "goto": "flower",
+          "draw": "One pretty pink flower with a green stem and two leaves. A plain soft icy pale blue background (#dcecf5) edge to edge, no scenery, no border, no text"
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "step": "Choice 2",
+      "kind": "zoom",
+      "say": "",
+      "next": "chick-help",
+      "picture": "pictures/16-floor.jpg",
+      "tall": "pictures/15-tree-chicks.jpg",
+      "at": {
+        "x": 73,
+        "y": 33
+      },
+      "zooms": [
+        1,
+        1.8,
+        3.2,
+        5.5
+      ],
+      "close": "pictures/18-babies.jpg",
+      "hold": 2500,
+      "hint": "Tap the tree!",
+      "frames": [
+        {
+          "picture": "pictures/15-tree-chicks.jpg",
+          "refs": [
+            "pictures/15-tree",
+            "pictures/18-babies"
+          ],
+          "draw": "Exactly the same picture as the first reference: the same tall tree, the same misty green forest, the same framing, colours and size, change nothing else. Only one change: in the round twig nest high on the branch now sit exactly TWO little round fluffy yellow baby chicks, the same two chicks as in the second reference picture, clearly visible with their heads and little beaks peeking over the edge of the nest, looking down. Exactly two chicks, not three. No swan, nothing on the ground, no text",
+          "aspect": "9:16"
+        },
+        {
+          "picture": "pictures/18-babies.jpg",
+          "refs": [
+            "pictures/15-tree",
+            "characters/chick"
+          ],
+          "draw": "A close view of the same round twig nest on the same thick tree branch as in the first reference picture, high up in the misty green forest. In the nest sit THREE little round fluffy yellow baby chicks like the second reference picture, cuddling together, peeping, looking down a little worried, missing their sister. No swan, no other animals, no text"
+        }
+      ]
+    },
+    {
+      "id": "flower",
+      "step": "Choice 2",
+      "kind": "draw",
+      "say": "Draw a drawing for the chick!",
+      "hint": "Draw with your finger, then tap the check!",
+      "picture": "pictures/16-floor.jpg"
+    },
+    {
+      "id": "after-draw",
+      "step": "Choice 2",
+      "kind": "try",
+      "like": "chick-help",
+      "say": "",
+      "next": "chick-help",
+      "sad": "pictures/swan-sad.png",
+      "prop": {
+        "drawn": "flower",
+        "picture": "pictures/card-flower.png",
+        "path": [
+          {
+            "x": 52,
+            "y": 40,
+            "size": 12
+          },
+          {
+            "x": 56,
+            "y": 70
+          }
+        ],
+        "seconds": 1.2
+      },
+      "hold": 1800,
+      "calm": [
+        "pictures/chick-calm.png"
+      ]
+    },
+    {
+      "id": "lift",
+      "step": "Happy ending",
+      "kind": "lift",
+      "like": "chick-help",
+      "say": "",
+      "next": "home",
+      "flyer": [
+        "pictures/grow-d-1.png",
+        "pictures/grow-d-2.png"
+      ],
+      "held": "pictures/chick-happy.png",
+      "back": {
+        "x": -0.02,
+        "y": -0.06
+      }
+    },
+    {
+      "id": "home",
+      "step": "Happy ending",
+      "say": "",
+      "fade": true,
+      "next": "map",
+      "helped": "chick",
+      "confetti": true,
+      "wait": 1500,
+      "picture": "pictures/17-nest.jpg",
+      "refs": [
+        "pictures/15-tree",
+        "characters/chick",
+        "pictures/swan-stand"
+      ],
+      "draw": "A close view of the same round twig nest on the same thick tree branch as in the first reference picture, high up in the misty green forest. In the nest sit FOUR little round fluffy yellow baby chicks like the second reference picture, cuddling together, all with big happy smiles and pink blushing cheeks, little wings up: the chick who fell is back with her brothers and sisters. The white swan from the third reference picture flies just beside the branch on the left, smiling. Soft light. No text",
+      "bubble": {
+        "text": "Thank you, swan! I am home again!",
+        "x": 60,
+        "y": 34,
+        "flip": true
+      },
+      "voice": "Jessica",
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "16%",
+        "size": "10cqi"
+      }
+    },
+    {
+      "id": "migrate",
+      "step": "Happy ending",
+      "kind": "migrate",
+      "say": "",
+      "fade": true,
+      "picture": "pictures/21-sky.jpg",
+      "refs": [],
+      "draw": "A hand-painted 1940s animated film background in soft watercolour and gouache on paper: the open sea seen STRAIGHT DOWN from very high in the sky. No horizon, no sky, no clouds, no land, no islands, no birds. Only calm blue-green water edge to edge, with many small gentle waves painted as little curved cream brush strokes, scattered evenly. Soft pastel colours, paper grain, no outlines, no text",
+      "swan": {
+        "x": 50,
+        "y": 70,
+        "size": 16
+      },
+      "fly": [
+        "pictures/swan-back-1.png",
+        "pictures/swan-back-2.png"
+      ],
+      "look": "pictures/swan-back-look.png",
+      "flocks": [
+        "pictures/flock-pelican.png",
+        "pictures/flock-crane.png",
+        "pictures/flock-eagle.png",
+        "pictures/flock-stork.png"
+      ],
+      "first": 0.5,
+      "every": 0.9,
+      "seconds": 11,
+      "hint": "Fly around the birds!",
+      "frames": [
+        {
+          "picture": "pictures/swan-back-1.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-stand",
+            "pictures/grow-d-1"
+          ],
+          "draw": "The same white swan as the reference pictures (white feathers, orange beak with black base), seen from BEHIND and a little ABOVE, flying away from us, straight up toward the top of the picture, so we see its back, its tail and the back of its head and long neck. Both big white wings are raised UP high, in the middle of a wing beat. Flat 1940s cel style with thin soft outlines. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/swan-back-2.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-back-1"
+          ],
+          "draw": "The same white swan as the reference pictures (white feathers, orange beak with black base), seen from BEHIND and a little ABOVE, flying away from us, straight up toward the top of the picture, so we see its back, its tail and the back of its head and long neck. Both big white wings are pushed DOWN, the other half of the wing beat. Flat 1940s cel style with thin soft outlines. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/swan-back-look.png",
+          "aspect": "1:1",
+          "refs": [
+            "pictures/swan-back-1"
+          ],
+          "draw": "The same white swan as the reference pictures (white feathers, orange beak with black base), seen from BEHIND and a little ABOVE, flying away from us, straight up toward the top of the picture, so we see its back, its tail and the back of its head and long neck. Wings spread wide and still, gliding. Its head is turned to the RIGHT and tilted DOWN, looking down below with a curious, amazed little smile, so we see its face in profile. Flat 1940s cel style with thin soft outlines. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/flock-pelican.png",
+          "aspect": "1:1",
+          "refs": [],
+          "draw": "A small flock of five white pelicans with big orange beaks flying together in a neat V formation, seen from BEHIND and ABOVE, flying away from us toward the top of the picture, wings spread. Simple friendly cartoon birds, flat 1940s cel style with thin soft outlines, filling the middle of the square. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/flock-crane.png",
+          "aspect": "1:1",
+          "refs": [],
+          "draw": "A small flock of five grey cranes with long necks and long thin legs and a little red cap flying together in a neat V formation, seen from BEHIND and ABOVE, flying away from us toward the top of the picture, wings spread. Simple friendly cartoon birds, flat 1940s cel style with thin soft outlines, filling the middle of the square. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/flock-eagle.png",
+          "aspect": "1:1",
+          "refs": [],
+          "draw": "A small flock of five brown eagles with white heads flying together in a neat V formation, seen from BEHIND and ABOVE, flying away from us toward the top of the picture, wings spread. Simple friendly cartoon birds, flat 1940s cel style with thin soft outlines, filling the middle of the square. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        },
+        {
+          "picture": "pictures/flock-stork.png",
+          "aspect": "1:1",
+          "refs": [],
+          "draw": "A small flock of five white storks with black wing tips and long red beaks flying together in a neat V formation, seen from BEHIND and ABOVE, flying away from us toward the top of the picture, wings spread. Simple friendly cartoon birds, flat 1940s cel style with thin soft outlines, filling the middle of the square. On a completely flat plain solid magenta background (pure #FF00FF) edge to edge, nothing else"
+        }
+      ],
+      "flockSpeed": 1.5
+    },
+    {
+      "id": "island",
+      "step": "Happy ending",
+      "kind": "island",
+      "say": "",
+      "fade": true,
+      "picture": "pictures/22-island.jpg",
+      "refs": [
+        "pictures/21-sky"
+      ],
+      "draw": "Exactly the same sea as the reference picture, seen straight down from high in the sky (no horizon, no sky, no clouds), and ONE island centred at 65% from the left and 56% from the top: a natural irregular island with little bays and a pale sandy shore, rich vegetation (round tree tops, weeping willows, bushes, flowering shrubs) and in its middle a small clear pond with floating water lilies. Hand-painted 1940s film style: soft watercolour, thin wobbly dark brown and dark green ink lines, flat soft fills, paper grain. No birds, no animals, no text",
+      "swan": {
+        "x": 22,
+        "y": 26,
+        "size": 15
+      },
+      "target": {
+        "x": 65,
+        "y": 56
+      },
+      "fly": [
+        "pictures/swan-back-1.png",
+        "pictures/swan-back-2.png"
+      ],
+      "look": "pictures/swan-back-look.png",
+      "hint": "Drag the swan to the island!"
+    },
+    {
+      "id": "swan-home",
+      "step": "Happy ending",
+      "kind": "arrive",
+      "say": "",
+      "fade": true,
+      "picture": "pictures/19-swans.jpg",
+      "refs": [
+        "pictures/swan-stand",
+        "backgrounds/lake-close-up"
+      ],
+      "draw": "The most beautiful lake in the world, in the same flat 1940s hand-animated cartoon style: crystal clear blue-green water, many pink and white water lilies on round green lily pads, big soft weeping willow trees hanging over the water on both sides, golden soft light. On the water in the middle and on the right, MANY beautiful white swans like the first reference picture, graceful and elegant, all turned toward the empty grassy bank in the LEFT foreground, all smiling warmly and welcoming. The left foreground bank is empty soft grass. No text",
+      "from": {
+        "x": -15,
+        "y": 15,
+        "size": 22
+      },
+      "to": {
+        "x": 15,
+        "y": 52,
+        "size": 22
+      },
+      "noMirror": true,
+      "fps": 24,
+      "flap": 5,
+      "seconds": 3,
+      "flyer": [
+        "pictures/grow-d-1.png",
+        "pictures/grow-d-2.png"
+      ],
+      "stand": "pictures/swan-stand.png",
+      "sound": "none",
+      "voice": "Jessica",
+      "bubble": {
+        "text": "Everything I thought was wrong with me turned out to be my greatest strength.",
+        "x": 42,
+        "y": 34
+      },
+      "bubbleLook": {
+        "color": "#f8d55b",
+        "textColor": "#3d2310",
+        "width": "22%",
+        "size": "8cqi"
+      },
+      "wait": 5000,
+      "next": "end",
+      "swim": {
+        "shore": 25,
+        "to": {
+          "x": 30,
+          "y": 66,
+          "size": 19
+        },
+        "seconds": 3.2,
+        "sink": 0.3,
+        "pause": 700
+      }
+    }
+  ],
+  "subtitles": false,
+  "opening": "map"
+}

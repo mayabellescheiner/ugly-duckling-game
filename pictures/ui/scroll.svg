@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <g stroke="#3d2310" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- the two tails, behind the band, with their swallowtail notch -->
+    <path d="M60 22 L2 23 Q10 35 17 48 Q10 61 3 74 L60 74 Z" fill="#e2ac3f"/>
+    <path d="M240 22 L298 23 Q290 35 283 48 Q290 61 297 74 L240 74 Z" fill="#e2ac3f"/>
+    <!-- the folds, where the band turns back into the tails -->
+    <path d="M44 61 L60 61 L60 74 Z" fill="#8a5a1c"/>
+    <path d="M256 61 L240 61 L240 74 Z" fill="#8a5a1c"/>
+    <!-- the band -->
+    <path d="M44 7 Q150 3 256 7 L256 61 Q150 57 44 61 Z" fill="#f8d55b"/>
+  </g>
+  <!-- a little hand-drawn shading, like an engraving -->
+  <g stroke="#3d2310" stroke-width="1.4" stroke-linecap="round" opacity="0.7" fill="none">
+    <path d="M24 30 L52 30 M27 37 L54 37 M28 44 L55 44 M28 52 L55 52 M27 59 L55 59 M24 66 L54 66"/>
+    <path d="M276 30 L248 30 M273 37 L246 37 M272 44 L245 44 M272 52 L245 52 M273 59 L245 59 M276 66 L246 66"/>
+    <path d="M50 13 L50 55 M54 12 L54 56 M250 13 L250 55 M246 12 L246 56" opacity="0.6"/>
+  </g>
+</svg>

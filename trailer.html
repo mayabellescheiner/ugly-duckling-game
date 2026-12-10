@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ugly Duckling: trailer (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  /* the trailer: one 1080x1920 story frame, as big as the window allows */
+  html, body { margin: 0; height: 100%; background: #1d1712; color: #f8d55b; font-family: "Patrick Hand", system-ui, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; gap: 28px; }
+  canvas { height: min(94vh, calc(94vw * 16 / 9)); aspect-ratio: 9 / 16; background: #000; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.6); cursor: pointer; }
+  .tools { display: flex; flex-direction: column; gap: 14px; }
+  button { font: 400 26px "Patrick Hand", system-ui, sans-serif; color: #3d2310; background: #f8d55b; border: 3px solid rgba(61,35,16,.55); border-radius: 16px; padding: 10px 22px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .note { font-size: 18px; max-width: 220px; color: #e8dcc4; line-height: 1.25; }
+  .safe .zone { display: block; }
+  @media (max-aspect-ratio: 1/1) { body { flex-direction: column; } .tools { flex-direction: row; flex-wrap: wrap; justify-content: center; } }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920" aria-label="The Ugly Duckling trailer"></canvas>
+<div class="tools">
+  <button id="play" type="button">▶ Play</button>
+  <button id="rec" type="button">● Save video</button>
+  <label class="note"><input type="checkbox" id="safe"> show the story safe zone</label>
+  <p class="note" id="msg">Tap the picture to play it again.</p>
+</div>
+<script type="module">
+// ---- The trailer ------------------------------------------------------------------------------
+// A 15 second story (9:16) made only from the game's own pictures and fonts. Every scene is a
+// short "shot": a picture cropped tall and moving (push-in, pan), characters on top, and one line
+// of text. Cuts fall on a half-second beat: fast jump-cuts when they laugh, a motion-match cut as
+// Ducki flies up, white flash as he grows, whip-pans between the friends he helps.
+const W = 1080, H = 1920;
+const SAFE_TOP = 270, SAFE_BOTTOM = 1580; // Instagram/TikTok story: keep text between these lines
+const cv = document.getElementById("stage"), ctx = cv.getContext("2d");
+const P = (n) => `pictures/${n}`;
+
+// ---- loading: pictures, cut-out characters (drawn on magenta), fonts
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+async function cut(src) { // the magenta background goes, read from the corner, like in the game
+  const img = await load(src);
+  const c = document.createElement("canvas"); c.width = c.height = 512;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, 512, 512);
+  const d = x.getImageData(0, 0, 512, 512), p = d.data, [r0, g0, b0] = [p[0], p[1], p[2]];
+  for (let n = 0; n < p.length; n += 4) {
+    const far = Math.abs(p[n] - r0) + Math.abs(p[n + 1] - g0) + Math.abs(p[n + 2] - b0);
+    if (far < 70) p[n + 3] = 0; else if (far < 100) p[n + 3] = Math.round(((far - 70) / 30) * 255);
+  }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+const bgNames = ["2-laugh-empty.jpg", "2-laugh.jpg", "2-laugh-sad.jpg", "3-rise-tall.jpg", "4-sky-open.jpg", "5-map-three.jpg",
+  "6-north-cry-1.jpg", "13-happy.jpg", "10-street.jpg", "14-lake.jpg", "21-sky.jpg", "19-swans.jpg"];
+const spriteNames = ["ducki-fly-1.png", "ducki-fly-2.png", "grow-b-1.png", "grow-c-1.png", "grow-d-1.png", "grow-d-2.png",
+  "map-pigeon.png", "map-penguin.png", "map-rooster.png", "pigeon-stand.png", "swan-wings.png", "rooster-happy.png",
+  "swan-stand.png", "swan-back-1.png", "swan-back-2.png", "flock-stork.png", "flock-crane.png"];
+const B = {}, S = {};
+const msg = document.getElementById("msg");
+msg.textContent = "Loading the pictures...";
+await Promise.all([
+  ...bgNames.map(async (n) => { B[n] = await load(P(n)); }),
+  ...spriteNames.map(async (n) => { S[n] = await cut(P(n)); }),
+  load(P("ui/scroll.svg")).then((i) => { // drawn once, big and sharp, so its ends can be cut off cleanly
+    const c = document.createElement("canvas"); c.width = 1500; c.height = 400;
+    c.getContext("2d").drawImage(i, 0, 0, 1500, 400); S.scroll = c;
+  }),
+  document.fonts.load('80px "Great Vibes"'), document.fonts.load('60px "Patrick Hand"'),
+]);
+await document.fonts.ready;
+msg.textContent = "Tap the picture to play it again.";
+
+// ---- drawing helpers
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (1 - Math.cos(Math.PI * clamp(t, 0, 1))) / 2;
+const out = (t) => 1 - (1 - clamp(t, 0, 1)) ** 3;
+const pop = (t) => { t = clamp(t, 0, 1); const c = 2.2; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; }; // overshoot
+
+// a picture covering the tall frame: "fx, fy" = the point it centres on (0..1), "zoom" >= 1
+function cover(img, fx = 0.5, fy = 0.5, zoom = 1, dx = 0, dy = 0) {
+  const s = Math.max(W / img.width, H / img.height) * zoom, dw = img.width * s, dh = img.height * s;
+  const x = clamp(W / 2 - fx * dw, W - dw, 0) + dx, y = clamp(H / 2 - fy * dh, H - dh, 0) + dy;
+  ctx.drawImage(img, x, y, dw, dh);
+}
+// a character, centred on x, y, "w" wide
+function sprite(c, x, y, w, { rot = 0, alpha = 1, flip = false, sy = 1 } = {}) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(flip ? -1 : 1, sy);
+  ctx.drawImage(c, -w / 2, -w / 2, w, w); ctx.restore();
+}
+// the game's ribbon scroll, with a line of text in Patrick Hand (one or two lines)
+function scroll(text, y, k = 1, size = 74) {
+  if (k <= 0) return;
+  ctx.save();
+  ctx.font = `${size}px "Patrick Hand"`;
+  const lines = wrap(text, 700);
+  const tw = Math.max(...lines.map((l) => ctx.measureText(l).width));
+  const band = Math.max(420, tw + 90), end = 150, h = 72 + lines.length * size * 1.08 + 50;
+  ctx.translate(W / 2, y); ctx.scale(k, k); ctx.globalAlpha = clamp(k, 0, 1);
+  ctx.shadowColor = "rgba(20,17,22,.45)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+  const img = S.scroll, iw = img.width, ih = img.height, sl = iw * 0.2; // 60 of 300: the ends
+  const x0 = -band / 2 - end, top = -h * 0.425; // the band is 9%..76% of the scroll's height
+  ctx.drawImage(img, 0, 0, sl, ih, x0, top, end, h);                       // left end
+  ctx.drawImage(img, sl, 0, iw - 2 * sl, ih, x0 + end, top, band, h);      // the band
+  ctx.drawImage(img, iw - sl, 0, sl, ih, x0 + end + band, top, end, h);    // right end
+  ctx.shadowColor = "transparent";
+  ctx.fillStyle = "#3d2310"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const mid = top + h * 0.425, lh = size * 1.08;
+  lines.forEach((l, i) => ctx.fillText(l, 0, mid + (i - (lines.length - 1) / 2) * lh));
+  ctx.restore();
+}
+function wrap(text, max) {
+  const words = text.split(" "), lines = [""];
+  for (const w of words) { const t = lines.at(-1) ? lines.at(-1) + " " + w : w; if (ctx.measureText(t).width > max && lines.at(-1)) lines.push(w); else lines[lines.length - 1] = t; }
+  return lines;
+}
+// a speech bubble like the game's: flat yellow, thin see-through brown outline, centred brown text
+function bubble(text, x, y, k = 1, tail = "left", size = 84) {
+  if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.font = `${size}px "Patrick Hand"`;
+  const lines = wrap(text, 560), tw = Math.max(...lines.map((l) => ctx.measureText(l).width));
+  const rx = tw / 2 + 56, ry = (lines.length * size * 1.05) / 2 + 40;
+  ctx.fillStyle = "#f8d55b"; ctx.strokeStyle = "rgba(61,35,16,.55)"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+  const s = tail === "left" ? -1 : 1;
+  ctx.moveTo(s * rx * 0.35, ry * 0.8); ctx.lineTo(s * rx * 0.7, ry * 1.55); ctx.lineTo(s * rx * 0.05, ry * 0.95);
+  ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, rx - 3, ry - 3, 0, 0, Math.PI * 2); ctx.fill(); // hides the tail's seam
+  ctx.fillStyle = "#3d2310"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * size * 1.05));
+  ctx.restore();
+}
+// the game's title: gold Great Vibes with a dark brown edge
+function title(text, y, k = 1, size = 190) {
+  if (k <= 0) return;
+  ctx.save(); ctx.translate(W / 2, y); ctx.scale(k, k); ctx.globalAlpha = clamp(k, 0, 1);
+  ctx.font = `${size}px "Great Vibes"`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const lines = text.split("\n"), lh = size * 0.95;
+  lines.forEach((l, i) => {
+    const ly = (i - (lines.length - 1) / 2) * lh;
+    const g = ctx.createLinearGradient(0, ly - size / 2, 0, ly + size / 2);
+    g.addColorStop(0, "#fbe08a"); g.addColorStop(0.5, "#e0a838"); g.addColorStop(1, "#a8701e");
+    ctx.lineJoin = "round"; ctx.lineWidth = 14; ctx.strokeStyle = "#3d2310"; ctx.strokeText(l, 0, ly);
+    ctx.fillStyle = g; ctx.fillText(l, 0, ly);
+  });
+  ctx.restore();
+}
+const flash = (a, color = "255,250,235") => { if (a > 0) { ctx.fillStyle = `rgba(${color},${clamp(a, 0, 1)})`; ctx.fillRect(0, 0, W, H); } };
+const shade = (a) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(30,20,10,${a})`); g.addColorStop(0.3, "rgba(30,20,10,0)"); g.addColorStop(0.7, "rgba(30,20,10,0)"); g.addColorStop(1, `rgba(30,20,10,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+const flap = (t, a, b, every = 0.12) => (Math.floor(t / every) % 2 ? a : b);
+
+// ---- the shots: [seconds, draw(t = seconds into the shot, p = 0..1), how it comes in]
+// in: "cut" (hard cut on the beat), "whip" (fast sideways pan with motion blur), "flash" (white)
+const shots = [
+  // 1. the opening: the forest, the title pops in
+  [1.0, (t, p) => { cover(B["2-laugh-empty.jpg"], 0.3, 0.5, lerp(1.12, 1.0, ease(p))); shade(0.5); title("The Ugly\nDuckling", 900, pop(t / 0.45)); }, "cut"],
+  // 2-3. they laugh: two quick jump-cuts closer and closer on the yellow ducklings
+  [0.5, (t) => { cover(B["2-laugh.jpg"], 0.76, 0.62, 1.0); bubble("Ha ha ha!", 640, 640, pop(t / 0.25), "right"); }, "cut"],
+  [0.5, (t) => { cover(B["2-laugh.jpg"], 0.8, 0.66, 1.35, Math.sin(t * 60) * 6); bubble("Why are you so tall?", 560, 560, pop(t / 0.25), "right"); }, "cut"],
+  // 4. and Ducki is sad: a slow push-in on him
+  [1.0, (t, p) => { cover(B["2-laugh-sad.jpg"], 0.28, 0.68, lerp(1.2, 1.45, ease(p))); scroll("Everyone laughed at Ducki...", 420, pop(t / 0.3)); }, "cut"],
+  // 5. motion match: he takes off, and the camera rises with him up the trees
+  [1.4, (t, p) => {
+    const img = B["3-rise-tall.jpg"]; cover(img, 0.5, lerp(1, 0, ease(p)), 1.35);
+    sprite(S[flap(t, "ducki-fly-1.png", "ducki-fly-2.png")], 560 + Math.sin(t * 7) * 30, lerp(1250, 1050, ease(p)), 420, { rot: -0.15 });
+    scroll("So he flew away...", 420, pop((t - 0.1) / 0.3));
+  }, "cut"],
+  // 6. white flash: in the open sky he grows, in three jump-cuts, into a swan
+  [1.1, (t, p) => {
+    cover(B["4-sky-open.jpg"], 0.5, 0.5, lerp(1.05, 1.15, p));
+    const stage = t < 0.28 ? "grow-b-1.png" : t < 0.56 ? "grow-c-1.png" : flap(t, "grow-d-1.png", "grow-d-2.png", 0.14);
+    const size = t < 0.28 ? 520 : t < 0.56 ? 700 : 880;
+    sprite(S[stage], 540, 1000 + Math.sin(t * 6) * 16, size * pop(((t % 0.28) / 0.12)));
+    scroll("...and he grew into a swan!", 420, pop((t - 0.56) / 0.3));
+    flash(1 - t / 0.25);
+  }, "flash"],
+  // 7. the map: a fast pan across his three friends, their faces pop in on the beat
+  [0.8, (t, p) => {
+    cover(B["5-map-three.jpg"], lerp(0.2, 0.78, ease(p)), 0.5, 1.0);
+    const k = (i) => pop((t - i * 0.18) / 0.2);
+    sprite(S["map-pigeon.png"], 270, 1080, 330 * k(0)); sprite(S["map-rooster.png"], 540, 1330, 330 * k(1)); sprite(S["map-penguin.png"], 810, 1080, 330 * k(2));
+    scroll("His friends need help!", 420, pop(t / 0.25));
+  }, "whip"],
+  // 8. the penguin: crying... jump-cut... happy (the long neck brought the fish)
+  [1.3, (t, p) => {
+    if (t < 0.55) cover(B["6-north-cry-1.jpg"], 0.74, 0.55, 1.15);
+    else { cover(B["13-happy.jpg"], 0.73, 0.55, lerp(1.15, 1.25, p)); scroll("A long neck!", 420, pop((t - 0.55) / 0.3)); }
+  }, "whip"],
+  // 9. the pigeon: the swan spreads his big wings across the road
+  [1.3, (t, p) => {
+    cover(B["10-street.jpg"], 0.5, 0.6, lerp(1.0, 1.12, p));
+    sprite(S["pigeon-stand.png"], 300, 1350, 360, { flip: true });
+    sprite(S["swan-wings.png"], 640, lerp(900, 1180, out(t / 0.5)), 760 * pop(t / 0.4));
+    scroll("Big wings!", 420, pop((t - 0.3) / 0.3));
+  }, "whip"],
+  // 10. the rooster: saved, and very happy
+  [1.3, (t, p) => {
+    cover(B["14-lake.jpg"], 0.38, 0.6, lerp(1.0, 1.1, p));
+    sprite(S["swan-stand.png"], 330, 1220, 620);
+    sprite(S["rooster-happy.png"], 760, lerp(1500, 1180, out(t / 0.35)) - Math.abs(Math.sin(t * 9)) * 40, 520 * pop(t / 0.35));
+    scroll("Strong feet!", 420, pop((t - 0.3) / 0.3));
+  }, "whip"],
+  // 11. he flies home over the sea, the birds with him
+  [1.3, (t, p) => {
+    cover(B["21-sky.jpg"], 0.5, lerp(1, 0, p), 1.3); // the sea slides by under him
+    sprite(S["flock-stork.png"], 300, lerp(700, 560, p), 300); sprite(S["flock-crane.png"], 800, lerp(820, 640, p), 280);
+    sprite(S[flap(t, "swan-back-1.png", "swan-back-2.png", 0.16)], 540, 1250 + Math.sin(t * 5) * 20, 560);
+    scroll("Then he flew home...", 420, pop(t / 0.3));
+  }, "cut"],
+  // 12. home: the swans' lake, the camera pulls back softly
+  [1.6, (t, p) => { cover(B["19-swans.jpg"], 0.56, 0.6, lerp(1.5, 1.15, ease(p))); scroll("...to his family!", 420, pop((t - 0.15) / 0.3)); flash(1 - t / 0.3); }, "flash"],
+  // 13. the end card: the title and "Play now!"
+  [1.8, (t, p) => {
+    cover(B["19-swans.jpg"], 0.56, 0.6, lerp(1.15, 1.08, p)); shade(0.55);
+    ctx.fillStyle = "rgba(30,20,10,.25)"; ctx.fillRect(0, 0, W, H);
+    title("The Ugly\nDuckling", 820, pop(t / 0.4));
+    scroll("Play now!", 1330, pop((t - 0.35) / 0.3), 96);
+  }, "cut"],
+];
+const starts = []; let total = 0;
+for (const s of shots) { starts.push(total); total += s[0]; }
+
+// ---- one frame of the trailer at time "time" (seconds)
+const showSafe = document.getElementById("safe");
+function frame(time) {
+  time = clamp(time, 0, total - 1e-3);
+  let i = starts.findLastIndex((s) => s <= time);
+  const [d, draw, how] = shots[i], t = time - starts[i];
+  ctx.save(); ctx.clearRect(0, 0, W, H);
+  if (how === "whip" && t < 0.18 && i > 0) { // the whip-pan: the old shot slides out left, the new one in from the right, blurred
+    const k = ease(t / 0.18), [pd, pdraw] = shots[i - 1];
+    ctx.save(); ctx.filter = `blur(${Math.round(18 * Math.sin(Math.PI * k))}px)`;
+    ctx.translate(-W * k, 0); pdraw(pd, 1); ctx.translate(W, 0); draw(t, t / d);
+    ctx.restore();
+  } else draw(t, t / d);
+  ctx.restore();
+  if (showSafe.checked) { // the story safe zone, to check: text stays between the lines
+    ctx.fillStyle = "rgba(255,0,0,.18)"; ctx.fillRect(0, 0, W, SAFE_TOP); ctx.fillRect(0, SAFE_BOTTOM, W, H - SAFE_BOTTOM);
+  }
+}
+
+// ---- playing (and recording) in real time
+let t0 = 0, running = false, onEnd = null;
+const music = new Audio("sounds/music.mp3"); music.loop = false; let hasMusic = true;
+music.addEventListener("error", () => { hasMusic = false; });
+function play() {
+  t0 = performance.now(); running = true;
+  if (hasMusic) { music.currentTime = 0; music.play().catch(() => {}); }
+  requestAnimationFrame(tick);
+}
+function tick(now) {
+  const time = (now - t0) / 1000;
+  frame(time);
+  if (time < total + 0.4) requestAnimationFrame(tick);
+  else { running = false; music.pause(); onEnd?.(); onEnd = null; }
+}
+frame(starts[12] + 1.2); // before playing: the end card
+document.getElementById("play").onclick = () => { if (!running) play(); };
+cv.onclick = () => { if (!running) play(); };
+
+// "Save video": records the trailer as it plays (with the music, if there is one) and downloads it
+const rec = document.getElementById("rec");
+rec.onclick = async () => {
+  if (running) return;
+  const stream = cv.captureStream(30);
+  if (hasMusic) {
+    try {
+      const ac = new AudioContext(), src = ac.createMediaElementSource(music), dest = ac.createMediaStreamDestination();
+      src.connect(dest); src.connect(ac.destination);
+      for (const tr of dest.stream.getAudioTracks()) stream.addTrack(tr);
+    } catch {}
+  }
+  const type = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find((t) => MediaRecorder.isTypeSupported(t));
+  const r = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 12_000_000 });
+  const parts = [];
+  r.ondataavailable = (e) => e.data.size && parts.push(e.data);
+  r.onstop = () => {
+    const blob = new Blob(parts, { type });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `ugly-duckling-trailer.${type.includes("mp4") ? "mp4" : "webm"}`;
+    a.click();
+    rec.disabled = false; msg.textContent = "Saved! Look in your Downloads folder.";
+  };
+  rec.disabled = true; msg.textContent = "Recording... (15 seconds)";
+  r.start();
+  onEnd = () => r.stop();
+  play();
+};
+
+// for checking a single moment: trailer.html#7.5 shows the frame at 7.5 seconds
+if (location.hash) frame(parseFloat(location.hash.slice(1)) || 0);
+window.trailerFrame = frame;
+</script>
+</body>
+</html>
