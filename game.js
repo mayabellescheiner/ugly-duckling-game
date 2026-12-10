@@ -61,6 +61,7 @@ setTitle(story.title);
 const narrator = story.narrator || "Charlotte";
 const recordings = await fetch("voices/manifest.json").then((r) => (r.ok ? r.json() : {}), () => ({}));
 const voice = new Audio();
+document.addEventListener("dragstart", (e) => e.preventDefault()); // no ghost pictures when dragging with a mouse
 
 // ---- Background music ("music" in story.json): loops softly the whole game, and gets quieter
 // while someone speaks, so every line is easy to hear. It starts with the Play button (browsers
@@ -1041,19 +1042,20 @@ async function growDrag(beat) {
   const here = () => ({ x: from.x + (to.x - from.x) * p, size: from.size + (to.size - from.size) * p });
   const down = (e) => {
     if (e.target.closest(".back, .to-map")) return;
+    e.preventDefault(); // a mouse drag must not select or pick up the picture (the blue box)
     const [x] = toPct(e);
     const b = here();
     moved();
-    if (Math.abs(x - b.x) < b.size * 0.8) { dragging = true; try { scene.setPointerCapture(e.pointerId); } catch {} }
+    if (Math.abs(x - b.x) < b.size * 0.8) { dragging = true; scene.classList.add("grabbing"); try { scene.setPointerCapture(e.pointerId); } catch {} }
     else target = Math.min(1, target + (beat.tapStep ?? 0.14)); // a tap anywhere: a little further
   };
   const move = (e) => {
-    if (!dragging) return;
     const [x] = toPct(e);
+    if (!dragging) { const b = here(); scene.classList.toggle("grab", Math.abs(x - b.x) < b.size * 0.8); return; } // a hand over Ducki
     target = Math.min(1, Math.max(target, (x - from.x) / (to.x - from.x))); // only forward, to the right
     moved();
   };
-  const up = () => { dragging = false; };
+  const up = () => { dragging = false; scene.classList.remove("grabbing"); };
   const keyDown = (e) => { if (e.key === "ArrowRight") { keys = 1; moved(); } };
   const keyUp = (e) => { if (e.key === "ArrowRight") keys = 0; };
   scene.addEventListener("pointerdown", down);
@@ -1090,6 +1092,7 @@ async function growDrag(beat) {
   scene.removeEventListener("pointerdown", down);
   scene.removeEventListener("pointermove", move);
   scene.removeEventListener("pointerup", up);
+  scene.classList.remove("grab", "grabbing");
   removeEventListener("keydown", keyDown);
   removeEventListener("keyup", keyUp);
   // grown up: the swan flies on, off the screen to the right
@@ -2450,6 +2453,7 @@ function dragSwan(stage, onMove) {
   let grab = null;
   const ctl = { on: true, moved: false, remove: () => layer.remove() };
   layer.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); // a mouse drag must not select anything (the blue box)
     if (!ctl.on) return;
     const [x, y] = toPct(e);
     const r = world.getBoundingClientRect();

@@ -728,3 +728,11 @@ html, body { margin: 0; height: 100%; background: #1f5a2e; } /* green */
 }
 .praise-veil { position: absolute; inset: 0; z-index: 7; background: rgba(40, 26, 14, 0.38); pointer-events: none; animation: veil-in 300ms ease-out; }
 @keyframes veil-in { from { opacity: 0; } }
+
+/* Dragging with a mouse: nothing gets selected or picked up by the browser (no blue box),
+   and the cursor is a hand over what can be grabbed */
+.scene, .scene * { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.scene img { -webkit-user-drag: none; }
+.scene ::selection { background: transparent; }
+.scene.grab { cursor: grab; }
+.scene.grabbing, .scene.grabbing * { cursor: grabbing; }
